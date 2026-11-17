@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | 나의 소개</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #e9e7e3;
+    color: #373633;
+    line-height: 1.8;
+}
+
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #34343a;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c1b5a3;
+}
+
+nav a {
+    text-decoration: none;
+    color: #e5e1db;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c1b5a3;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: #d5d0c8;
+}
+
+.profile {
+    width: 130px;
+    height: 130px;
+    margin: auto auto 25px;
+    border-radius: 50%;
+    background: #a59a89;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #34343a;
+}
+
+.hero h1 span {
+    color: #776b60;
+}
+
+.hero p {
+    color: #625e58;
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.title {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 30px;
+    color: #74675b;
+}
+
+.box {
+    background: #f7f5f0;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #0000000a;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.item {
+    background: #f7f5f0;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px #0000000a;
+    transition: 0.3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+}
+
+.item h3 {
+    color: #786a5d;
+    margin-bottom: 8px;
+}
+
+.emoji {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.goal {
+    background: #c9c2b8;
+    border-radius: 12px;
+    padding: 40px 25px;
+    text-align: center;
+    color: #373633;
+}
+
+.goal h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #34343a;
+    color: #e5e1db;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MY PROFILE ♡</div>
+    <nav>
+        <a href="#about">소개</a>
+        <a href="#profile">프로필</a>
+        <a href="#hobby">취미</a>
+        <a href="#dream">목표</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="profile">🌿</div>
+    <h1>안녕하세요!<br>
+        저는 <span>사민수</span>입니다 
+    </h1>
+    <p>나의 일상과 관심사를 소개하는 작은 공간</p>
+</div>
+
+<section id="about">
+    <h2 class="title">ABOUT ME</h2>
+    <div class="box">
+        안녕하세요! 저는 23살 대학생입니다.<br><br>
+        현재 건양대학교 방사선학과에 재학 중이며,
+        미래의 꿈을 위해 열심히 공부하고 있습니다.<br><br>
+        평소에는 집에서 편안하게 쉬면서
+        나만의 시간을 보내는 것을 좋아합니다.<br>
+        소소한 일상 속에서 행복을 찾으며
+        하루하루를 보내고 있습니다.
+    </div>
+</section>
+
+<section id="profile">
+    <h2 class="title">MY PROFILE</h2>
+    <div class="info">
+        <div class="item">
+            <div class="emoji">🎂</div>
+            <h3>생년월일</h3>
+            <p>2004년 8월 26일</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">🎓</div>
+            <h3>학교</h3>
+            <p>건양대학교</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">🩻</div>
+            <h3>전공</h3>
+            <p>방사선학과</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">🌿</div>
+            <h3>나이</h3>
+            <p>23살</p>
+        </div>
+    </div>
+</section>
+
+<section id="hobby">
+    <h2 class="title">MY HOBBY</h2>
+    <div class="info">
+        <div class="item">
+            <div class="emoji">🏠</div>
+            <h3>집에서 쉬기</h3>
+            <p>집에서 편안하게 휴식하며
+            나만의 시간을 보내는 것을 좋아합니다.</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">☁️</div>
+            <h3>나만의 시간</h3>
+            <p>바쁜 일상에서 벗어나
+            여유롭고 조용한 시간을 즐깁니다.</p>
+        </div>
+    </div>
+</section>
+
+<section id="dream">
+    <div class="goal">
+        <h2>MY DREAM</h2>
+        <p>
+            방사선학과에서 열심히 공부하며
+            전공 지식과 실력을 쌓아가고 있습니다.<br><br>
+            앞으로도 꾸준히 노력하여
+            제가 원하는 꿈을 이루고,
+            행복한 일상을 만들어 가고 싶습니다!
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>Thank you for visiting my page ♡</p>
+    <p>© 2026 MY PROFILE</p>
+</footer>
+
+</body>
+</html>
+
