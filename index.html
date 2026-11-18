@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>오늘 뭐 먹지? | 직장인 & 학생 특급 점심 메뉴 추천소 🍱</title>
+  <title>오늘 뭐 먹지? 편의점 털이 에디션 🏪 | GS25 · CU · 세븐일레븐 · 이마트24</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   
   <style>
     :root {
-      --primary: #FF5722;
-      --primary-hover: #E64A19;
-      --primary-light: #FFCCBC;
-      --primary-glow: rgba(255, 87, 34, 0.25);
-      --secondary: #FFB300;
-      --accent: #10B981;
-      --bg: #FBF9F5;
+      --primary: #00B14F;          /* 편의점 신선한 그린 */
+      --primary-hover: #009241;
+      --primary-light: #D4F4E2;
+      --primary-glow: rgba(0, 177, 79, 0.25);
+      --secondary: #FF6F00;        /* 핫바/라면의 활기찬 주황 */
+      --accent: #2979FF;           /* 블루 포인트 */
+      --bg: #F7FAF8;
       --bg-card: #FFFFFF;
-      --bg-card-subtle: #F6F3EE;
-      --text-main: #1F242E;
-      --text-sub: #64748B;
-      --text-muted: #94A3B8;
-      --border: #E8E3D9;
-      --border-focus: #FF7043;
+      --bg-card-subtle: #EFF5F1;
+      --text-main: #191F28;
+      --text-sub: #4E5968;
+      --text-muted: #8B95A1;
+      --border: #E5EBE7;
+      --border-focus: #00B14F;
       --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
       --shadow-md: 0 8px 24px rgba(0,0,0,0.07);
       --shadow-lg: 0 16px 36px rgba(0,0,0,0.12);
@@ -34,20 +34,20 @@
     }
 
     [data-theme="dark"] {
-      --primary: #FF7043;
-      --primary-hover: #FF8A65;
-      --primary-light: #4E2718;
-      --primary-glow: rgba(255, 112, 67, 0.3);
-      --secondary: #FBBF24;
-      --accent: #34D399;
-      --bg: #121418;
-      --bg-card: #1C1F26;
-      --bg-card-subtle: #242933;
+      --primary: #00E676;
+      --primary-hover: #00C853;
+      --primary-light: #133824;
+      --primary-glow: rgba(0, 230, 118, 0.3);
+      --secondary: #FF9100;
+      --accent: #448AFF;
+      --bg: #111413;
+      --bg-card: #1B211E;
+      --bg-card-subtle: #232B27;
       --text-main: #F3F4F6;
-      --text-sub: #9CA3AF;
-      --text-muted: #6B7280;
-      --border: #2D333F;
-      --border-focus: #FF8A65;
+      --text-sub: #9EABA2;
+      --text-muted: #6B7770;
+      --border: #2D3832;
+      --border-focus: #00E676;
       --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
       --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
       --shadow-lg: 0 16px 36px rgba(0,0,0,0.55);
@@ -77,14 +77,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(251, 249, 245, 0.85);
+      background: rgba(247, 250, 248, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       transition: background-color 0.3s ease, border-color 0.3s ease;
     }
     [data-theme="dark"] header {
-      background: rgba(18, 20, 24, 0.85);
+      background: rgba(17, 20, 19, 0.88);
     }
 
     .header-container {
@@ -107,7 +107,7 @@
     .logo-badge {
       width: 40px;
       height: 40px;
-      background: linear-gradient(135deg, #FF6B4A, #FFA000);
+      background: linear-gradient(135deg, #00B14F, #2979FF);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
@@ -125,15 +125,15 @@
       gap: 6px;
     }
     .logo-title span {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--primary);
       background: var(--primary-light);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: var(--radius-full);
     }
     [data-theme="dark"] .logo-title span {
-      background: rgba(255, 112, 67, 0.2);
+      background: rgba(0, 230, 118, 0.2);
     }
 
     .header-actions {
@@ -180,35 +180,37 @@
       padding: 28px 16px 20px;
       position: relative;
     }
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
+    .hero-badge-row {
+      display: flex;
+      justify-content: center;
       gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: rgba(255, 87, 34, 0.1);
-      padding: 5px 14px;
-      border-radius: var(--radius-full);
       margin-bottom: 12px;
     }
+    .brand-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
     .hero h1 {
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 900;
       letter-spacing: -0.8px;
       margin-bottom: 8px;
       color: var(--text-main);
     }
     .hero h1 .highlight {
-      background: linear-gradient(135deg, #FF5722 0%, #FFA000 100%);
-      
-      : text;
+      background: linear-gradient(135deg, #00B14F 0%, #FF6F00 100%);
+      -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
       font-size: 1rem;
       color: var(--text-sub);
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto 20px;
       line-height: 1.55;
     }
@@ -220,12 +222,12 @@
       margin-bottom: 24px;
     }
     .btn-super-pick {
-      background: linear-gradient(135deg, #FF5722 0%, #FF8A65 100%);
+      background: linear-gradient(135deg, #00B14F 0%, #00C853 100%);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 1.05rem;
-      font-weight: 700;
-      padding: 14px 32px;
+      font-weight: 800;
+      padding: 14px 34px;
       border-radius: var(--radius-full);
       border: none;
       cursor: pointer;
@@ -260,7 +262,7 @@
     }
     .tab-btn {
       flex: 1;
-      min-width: 130px;
+      min-width: 140px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
       border: none;
@@ -326,7 +328,7 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      max-width: 700px;
+      max-width: 740px;
       margin-bottom: 10px;
     }
     .cat-pill {
@@ -532,7 +534,7 @@
       gap: 12px;
     }
     .btn-spin-slots {
-      background: linear-gradient(135deg, #FF6B4A, #FFA000);
+      background: linear-gradient(135deg, #00B14F, #FF6F00);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 1.15rem;
@@ -544,12 +546,12 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 25px rgba(255, 107, 74, 0.35);
+      box-shadow: 0 10px 25px var(--primary-glow);
       transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .btn-spin-slots:hover {
       transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 28px rgba(255, 107, 74, 0.45);
+      box-shadow: 0 14px 28px var(--primary-glow);
     }
     .btn-spin-slots:active {
       transform: scale(0.96);
@@ -597,7 +599,7 @@
       background: var(--primary-light);
     }
     [data-theme="dark"] .round-choice-btn.selected {
-      background: rgba(255, 112, 67, 0.2);
+      background: rgba(0, 230, 118, 0.2);
     }
 
     .tournament-game {
@@ -613,7 +615,7 @@
       font-size: 1rem;
       font-weight: 800;
       color: var(--primary);
-      background: rgba(255, 87, 34, 0.1);
+      background: rgba(0, 177, 79, 0.1);
       padding: 4px 14px;
       border-radius: var(--radius-full);
     }
@@ -627,7 +629,7 @@
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #FF6B4A, #FFA000);
+      background: linear-gradient(90deg, #00B14F, #FF6F00);
       width: 0%;
       transition: width 0.3s ease;
     }
@@ -756,7 +758,7 @@
     }
     .matched-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -859,7 +861,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--primary);
-      background: rgba(255, 87, 34, 0.1);
+      background: rgba(0, 177, 79, 0.1);
       padding: 5px 14px;
       border-radius: var(--radius-full);
       margin-bottom: 12px;
@@ -875,7 +877,7 @@
       to { transform: scale(1.08); }
     }
     .result-name {
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       font-weight: 900;
       color: var(--text-main);
       margin-bottom: 8px;
@@ -891,7 +893,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .result-tag-chip {
       background: var(--bg-card-subtle);
@@ -901,19 +903,21 @@
       padding: 4px 10px;
       border-radius: var(--radius-full);
     }
-    .result-tip-box {
+    .result-recipe-box {
       background: var(--bg-card-subtle);
       border-left: 4px solid var(--secondary);
       border-radius: var(--radius-sm);
-      padding: 10px 14px;
+      padding: 12px 14px;
       text-align: left;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text-main);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      line-height: 1.45;
     }
-    .result-tip-box strong {
+    .result-recipe-box strong {
       color: var(--secondary);
-      margin-right: 4px;
+      display: block;
+      margin-bottom: 3px;
     }
 
     /* Modal Action Buttons */
@@ -1019,7 +1023,7 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: #1E293B;
+      background: #191F28;
       color: #FFFFFF;
       padding: 12px 24px;
       border-radius: var(--radius-full);
@@ -1059,10 +1063,6 @@
       font-size: 0.85rem;
       margin-top: 40px;
     }
-    footer a {
-      color: var(--text-sub);
-      text-decoration: none;
-    }
   </style>
 </head>
 <body>
@@ -1072,10 +1072,10 @@
   <header>
     <div class="header-container">
       <div class="logo-area" onclick="location.reload()">
-        <div class="logo-badge">🍱</div>
+        <div class="logo-badge">🏪</div>
         <div class="logo-title">
-          오늘 뭐 먹지?
-          <span>PRO</span>
+          편의점 점심 연구소
+          <span>24시</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1089,24 +1089,29 @@
   <main>
     <!-- Hero Banner -->
     <section class="hero">
-      <div class="hero-tag">✨ 결정장애 치료 전문 메뉴 추천기</div>
-      <h1>오늘 당신의 점심은 <span class="highlight">이것</span>입니다!</h1>
-      <p>매일 돌아오는 점심시간, 동료들과 5분 넘게 고민하지 마세요.<br />돌림판, 슬롯머신, 이상형 월드컵으로 1초 만에 깔끔하게 결정!</p>
+      <div class="hero-badge-row">
+        <span class="brand-pill">GS25</span>
+        <span class="brand-pill">CU</span>
+        <span class="brand-pill">7-ELEVEN</span>
+        <span class="brand-pill">이마트24</span>
+      </div>
+      <h1>오늘 편의점 <span class="highlight">꿀조합</span> 털기!</h1>
+      <p>도시락, 삼각김밥, 컵라면부터 SNS 뒤흔든 전설의 꿀조합까지!<br />5분 컷 알뜰 점심, 룰렛 & 슬롯머신으로 1초 만에 뽑아보세요.</p>
 
       <!-- Instant Super Pick Button -->
       <div class="quick-pick-box">
         <button class="btn-super-pick" id="quickPickBtn">
-          ⚡ 고민할 시간 없어! 1초 즉시 추천
+          ⚡ 1초 만에 편의점 꿀조합 털기!
         </button>
       </div>
     </section>
 
     <!-- Mode Navigation Tabs -->
     <nav class="mode-nav" role="tablist">
-      <button class="tab-btn active" data-tab="tab-roulette">🎯 돌려돌려 돌림판</button>
-      <button class="tab-btn" data-tab="tab-slots">🎰 3단 점심 슬롯머신</button>
-      <button class="tab-btn" data-tab="tab-tournament">🏆 점심 이상형 월드컵</button>
-      <button class="tab-btn" data-tab="tab-filter">🧭 스마트 취향 필터</button>
+      <button class="tab-btn active" data-tab="tab-roulette">🎯 편의점 돌림판</button>
+      <button class="tab-btn" data-tab="tab-slots">🎰 3단 꿀조합 슬롯머신</button>
+      <button class="tab-btn" data-tab="tab-tournament">🏆 편의점 월드컵</button>
+      <button class="tab-btn" data-tab="tab-filter">🧭 맞춤 털이 필터</button>
     </nav>
 
     <!-- TAB 1: Roulette -->
@@ -1115,13 +1120,13 @@
         <div class="roulette-container">
           <!-- Category Quick Selector for Wheel -->
           <div class="roulette-category-bar">
-            <button class="cat-pill active" data-cat="all">전체 메뉴</button>
-            <button class="cat-pill" data-cat="korean">든든한 한식</button>
-            <button class="cat-pill" data-cat="chinese">불향 중식</button>
-            <button class="cat-pill" data-cat="japanese">깔끔 일식</button>
-            <button class="cat-pill" data-cat="western">양식&버거</button>
-            <button class="cat-pill" data-cat="snack">간단 분식</button>
-            <button class="cat-pill" data-cat="diet">다이어트/가볍게</button>
+            <button class="cat-pill active" data-cat="all">전체 인기</button>
+            <button class="cat-pill" data-cat="combo">전설의 꿀조합</button>
+            <button class="cat-pill" data-cat="lunchbox">든든한 도시락</button>
+            <button class="cat-pill" data-cat="ramen">얼큰 컵라면류</button>
+            <button class="cat-pill" data-cat="samgim">삼김 & 줄김밥</button>
+            <button class="cat-pill" data-cat="diet">다이어트/단백질</button>
+            <button class="cat-pill" data-cat="burger">버거 & 샌드위치</button>
           </div>
 
           <!-- Wheel Visual -->
@@ -1133,7 +1138,7 @@
 
           <!-- Controls -->
           <div class="roulette-controls">
-            <button class="btn-action" id="spinWheelBtn">🎯 룰렛 돌리기!</button>
+            <button class="btn-action" id="spinWheelBtn">🎯 돌려돌려 돌림판!</button>
             <button class="btn-secondary" id="editWheelBtn">✏️ 룰렛 편집</button>
           </div>
         </div>
@@ -1145,42 +1150,42 @@
       <div class="content-card">
         <div class="slot-frame">
           <div class="slot-machine-header">
-            <h3>🎰 오늘의 점심 풀코스 슬롯</h3>
-            <p>메뉴뿐만 아니라 오늘의 동행자 & 식후 미션까지 한 번에 뽑아보세요!</p>
+            <h3>🎰 편의점 3단 꿀조합 머신</h3>
+            <p>메인 메뉴 + 환상의 사이드 토핑 + 찰떡 음료까지 황금비율 완성!</p>
           </div>
 
           <div class="slot-reels-container">
-            <!-- Reel 1: Menu -->
+            <!-- Reel 1: Main Menu -->
             <div class="slot-reel" id="reelMenu">
-              <span class="reel-tag">오늘의 메뉴</span>
+              <span class="reel-tag">메인 메뉴</span>
               <div class="reel-content">
-                <div class="reel-emoji">🥩</div>
-                <div class="reel-title">제육볶음</div>
+                <div class="reel-emoji">🍱</div>
+                <div class="reel-title">혜자로운 제육도시락</div>
               </div>
             </div>
 
-            <!-- Reel 2: Companion -->
+            <!-- Reel 2: Side / Topping -->
             <div class="slot-reel" id="reelWho">
-              <span class="reel-tag">누구와 함께?</span>
+              <span class="reel-tag">사이드 & 토핑</span>
               <div class="reel-content">
-                <div class="reel-emoji">🧘‍♂️</div>
-                <div class="reel-title">혼밥의 자유</div>
+                <div class="reel-emoji">🧀</div>
+                <div class="reel-title">스트링치즈 찢먹</div>
               </div>
             </div>
 
-            <!-- Reel 3: Mission -->
+            <!-- Reel 3: Drink / Dessert -->
             <div class="slot-reel" id="reelMission">
-              <span class="reel-tag">오늘의 식후 미션</span>
+              <span class="reel-tag">음료 & 후식 디저트</span>
               <div class="reel-content">
                 <div class="reel-emoji">☕</div>
-                <div class="reel-title">커피 내기 묵찌빠</div>
+                <div class="reel-title">얼음컵 빅아메리카노</div>
               </div>
             </div>
           </div>
 
           <div class="slot-lever-area">
             <button class="btn-spin-slots" id="spinSlotsBtn">
-              🎰 슬롯머신 돌리기!
+              🎰 꿀조합 슬롯머신 가동!
             </button>
           </div>
         </div>
@@ -1194,12 +1199,12 @@
           <!-- Screen 1: Start Screen -->
           <div class="tournament-intro" id="tournamentIntro">
             <div style="font-size: 3.5rem; margin-bottom: 12px;">🏆</div>
-            <h3>점심 이상형 월드컵</h3>
-            <p>둘 중 더 땡기는 메뉴를 골라주세요! 치열한 토너먼트 끝에 오늘의 우승 메뉴가 결정됩니다.</p>
+            <h3>편의점 점심 이상형 월드컵</h3>
+            <p>지금 내 입에 가장 땡기는 편의점 메뉴는? 토너먼트로 오늘의 최종 원픽을 선발합니다!</p>
             
             <div class="round-selector-group">
-              <button class="round-choice-btn selected" data-rounds="8">⚡ 8강전 (스피드)</button>
-              <button class="round-choice-btn" data-rounds="16">🔥 16강전 (심도있는 고민)</button>
+              <button class="round-choice-btn selected" data-rounds="8">⚡ 8강전 (빠른 결정)</button>
+              <button class="round-choice-btn" data-rounds="16">🔥 16강전 (진지한 대결)</button>
             </div>
 
             <button class="btn-action" id="startTournamentBtn" style="font-size: 1.1rem; padding: 14px 36px;">
@@ -1221,9 +1226,9 @@
             <div class="versus-container">
               <!-- Left Candidate -->
               <div class="vs-card" id="vsCardLeft">
-                <div class="food-emoji" id="vsLeftEmoji">🍲</div>
-                <div class="food-name" id="vsLeftName">돼지김치찌개</div>
-                <div class="food-desc" id="vsLeftDesc">돼지고기 듬뿍 얼큰한 국물</div>
+                <div class="food-emoji" id="vsLeftEmoji">🍜</div>
+                <div class="food-name" id="vsLeftName">마크정식</div>
+                <div class="food-desc" id="vsLeftDesc">자이언트떡볶이+스파게티+치즈+소시지</div>
               </div>
 
               <div class="vs-divider">VS</div>
@@ -1231,8 +1236,8 @@
               <!-- Right Candidate -->
               <div class="vs-card" id="vsCardRight">
                 <div class="food-emoji" id="vsRightEmoji">🍱</div>
-                <div class="food-name" id="vsRightName">등심 돈카츠</div>
-                <div class="food-desc" id="vsRightDesc">바삭바삭 육즙 가득 등심카츠</div>
+                <div class="food-name" id="vsRightName">백종원 한판도시락</div>
+                <div class="food-desc" id="vsRightDesc">반찬 10가지 가성비 끝판왕 도시락</div>
               </div>
             </div>
 
@@ -1246,49 +1251,50 @@
     <div class="tab-pane" id="tab-filter">
       <div class="content-card">
         <div class="filter-grid">
-          <!-- Mood / Situation -->
+          <!-- Price / Mood -->
           <div>
-            <div class="filter-section-title">✨ 오늘의 기분 & 상황</div>
+            <div class="filter-section-title">💰 예산 & 먹는 상황</div>
             <div class="filter-chip-group" id="filterMood">
               <button class="filter-chip active" data-val="all">상관없음</button>
-              <button class="filter-chip" data-val="든든">든든한 한끼 🍚</button>
-              <button class="filter-chip" data-val="해장">속풀이 해장 🍲</button>
-              <button class="filter-chip" data-val="매운맛">스트레스 매운맛 🌶️</button>
-              <button class="filter-chip" data-val="다이어트">가볍게/다이어트 🥗</button>
-              <button class="filter-chip" data-val="스피드">초스피드 식사 ⏱️</button>
-              <button class="filter-chip" data-val="비오는날">비/흐린 날 감성 ☔</button>
-              <button class="filter-chip" data-val="친구랑">동료/친구와 함께 👥</button>
+              <button class="filter-chip" data-val="가성비">3천원 이하 갓성비 💸</button>
+              <button class="filter-chip" data-val="든든">5천원대 든든 한끼 🍚</button>
+              <button class="filter-chip" data-val="꿀조합">전설의 꿀조합 🍯</button>
+              <button class="filter-chip" data-val="해장">속풀이 해장 국물 🍲</button>
+              <button class="filter-chip" data-val="매운맛">스트레스 불닭/매운맛 🌶️</button>
+              <button class="filter-chip" data-val="다이어트">단백질/다이어트 🥗</button>
+              <button class="filter-chip" data-val="스피드">5분 컷 스피드 ⏱️</button>
             </div>
           </div>
 
-          <!-- Cuisine Category -->
+          <!-- Category -->
           <div>
-            <div class="filter-section-title">🍴 음식 카테고리</div>
+            <div class="filter-section-title">🍴 편의점 코너</div>
             <div class="filter-chip-group" id="filterCuisine">
-              <button class="filter-chip active" data-val="all">전체</button>
-              <button class="filter-chip" data-val="korean">한식</button>
-              <button class="filter-chip" data-val="chinese">중식</button>
-              <button class="filter-chip" data-val="japanese">일식</button>
-              <button class="filter-chip" data-val="western">양식/패스트</button>
-              <button class="filter-chip" data-val="snack">분식</button>
-              <button class="filter-chip" data-val="asian">아시안/이색</button>
+              <button class="filter-chip active" data-val="all">전체 코너</button>
+              <button class="filter-chip" data-val="combo">꿀조합 세트</button>
+              <button class="filter-chip" data-val="lunchbox">도시락 코너</button>
+              <button class="filter-chip" data-val="samgim">삼각김밥/주먹밥</button>
+              <button class="filter-chip" data-val="ramen">컵라면/면류</button>
+              <button class="filter-chip" data-val="burger">버거/샌드위치</button>
+              <button class="filter-chip" data-val="diet">헬스/식단</button>
             </div>
           </div>
 
-          <!-- Soup / No Soup -->
+          <!-- Microwave required or not -->
           <div>
-            <div class="filter-section-title">🥣 국물 여부</div>
-            <div class="filter-chip-group" id="filterSoup">
+            <div class="filter-section-title">🔌 조리 여부</div>
+            <div class="filter-chip-group" id="filterCook">
               <button class="filter-chip active" data-val="all">상관없음</button>
-              <button class="filter-chip" data-val="true">뜨끈한 국물 필수!</button>
-              <button class="filter-chip" data-val="false">국물 없는 요리</button>
+              <button class="filter-chip" data-val="microwave">전자레인지 필수 ⚡</button>
+              <button class="filter-chip" data-val="hotwater">뜨거운 물 필수 ♨️</button>
+              <button class="filter-chip" data-val="ready">조리 없이 바로 냠냠 😋</button>
             </div>
           </div>
         </div>
 
         <!-- Matched Summary -->
         <div class="matched-info-bar">
-          <span>조건에 맞는 맛있는 메뉴 <span class="matched-count" id="matchedCount">0</span>개</span>
+          <span>조건에 맞는 편의점 메뉴 <span class="matched-count" id="matchedCount">0</span>개</span>
           <button class="btn-action" id="pickFromFilterBtn" style="padding: 8px 20px; font-size: 0.9rem;">
             이 중에서 1개 추천! 🎲
           </button>
@@ -1304,38 +1310,39 @@
   <div class="modal-overlay" id="resultModal">
     <div class="modal-card">
       <button class="modal-close-btn" id="modalCloseBtn">✕</button>
-      <div class="result-badge" id="modalBadge">🎉 오늘의 점심 추천</div>
+      <div class="result-badge" id="modalBadge">🏪 오늘의 편의점 추천</div>
       <div class="result-emoji" id="modalEmoji">🍱</div>
-      <h2 class="result-name" id="modalName">제육볶음</h2>
-      <p class="result-desc" id="modalDesc">한국 직장인의 영원한 소울푸드! 불향 가득 매콤달콤 제육</p>
+      <h2 class="result-name" id="modalName">마크정식</h2>
+      <p class="result-desc" id="modalDesc">자이언트 떡볶이 + 콕콕 스파게티 + 스트링치즈 + 소시지 조합!</p>
 
       <div class="result-tags" id="modalTags">
-        <span class="result-tag-chip">#든든</span>
-        <span class="result-tag-chip">#한식</span>
+        <span class="result-tag-chip">#꿀조합</span>
+        <span class="result-tag-chip">#단짠맵</span>
       </div>
 
-      <div class="result-tip-box" id="modalTip">
-        <strong>💡 추천 꿀팁:</strong> 쌈채소와 밥 한 공기 뚝딱!
+      <div class="result-recipe-box" id="modalRecipe">
+        <strong>💡 편의점 조리 & 꿀팁:</strong>
+        떡볶이와 스파게티를 각각 조리 후 섞고, 소시지와 스트링치즈를 얹어 전자레인지 1분 30초 돌려주세요!
       </div>
 
       <div class="modal-actions">
         <!-- Map Links -->
         <div class="map-buttons-row">
-          <a href="#" target="_blank" class="btn-map btn-naver-map" id="modalNaverMap">
-            🟢 네이버 지도 검색
+          <a href="https://map.naver.com/p/search/내주변 편의점" target="_blank" class="btn-map btn-naver-map" id="modalNaverMap">
+            🟢 네이버 지도 편의점 찾기
           </a>
-          <a href="#" target="_blank" class="btn-map btn-kakao-map" id="modalKakaoMap">
-            🟡 카카오맵 검색
+          <a href="https://map.kakao.com/?q=내주변 편의점" target="_blank" class="btn-map btn-kakao-map" id="modalKakaoMap">
+            🟡 카카오맵 편의점 찾기
           </a>
         </div>
 
         <!-- Share Kakao/Clipboard -->
         <button class="btn-share" id="modalShareBtn">
-          📋 단톡방에 공유하기 (클립보드 복사)
+          📋 단톡방에 파티원 구하기 (메시지 복사)
         </button>
 
         <button class="btn-retry" id="modalRetryBtn">
-          🔄 마음에 안 들어, 다른 거 추천해줘!
+          🔄 다른 편의점 메뉴 추천해줘!
         </button>
       </div>
     </div>
@@ -1346,17 +1353,17 @@
     <div class="modal-card">
       <button class="modal-close-btn" id="editModalCloseBtn">✕</button>
       <div class="result-badge">⚙️ 룰렛 메뉴 직접 편집</div>
-      <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px;">원하는 메뉴를 추가하거나 룰렛 항목을 마음대로 변경해보세요.</p>
+      <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px;">룰렛에 넣고 싶은 나만의 편의점 메뉴를 추가/삭제해보세요.</p>
       
       <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-        <input type="text" id="customMenuInput" placeholder="새 메뉴 이름 (예: 순대국)" style="flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem; background: var(--bg-card-subtle); color: var(--text-main);" />
+        <input type="text" id="customMenuInput" placeholder="메뉴 이름 (예: 치즈붉닭김밥)" style="flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem; background: var(--bg-card-subtle); color: var(--text-main);" />
         <button class="btn-action" id="addCustomMenuBtn" style="padding: 10px 18px; border-radius: var(--radius-sm);">추가</button>
       </div>
 
       <div class="history-list" id="editMenuList"></div>
 
       <div style="display: flex; gap: 10px; margin-top: 14px;">
-        <button class="btn-secondary" id="resetWheelBtn" style="flex: 1; border-radius: var(--radius-sm);">기본값 초기화</button>
+        <button class="btn-secondary" id="resetWheelBtn" style="flex: 1; border-radius: var(--radius-sm);">기본값 복원</button>
         <button class="btn-action" id="saveWheelBtn" style="flex: 1; border-radius: var(--radius-sm);">적용 완료</button>
       </div>
     </div>
@@ -1367,7 +1374,7 @@
     <div class="modal-card">
       <button class="modal-close-btn" id="historyModalCloseBtn">✕</button>
       <div class="result-badge">📜 최근 추천 히스토리</div>
-      <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px;">오늘 뽑았던 메뉴들의 기록입니다.</p>
+      <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 14px;">오늘 뽑았던 편의점 메뉴들의 기록입니다.</p>
 
       <div class="history-list" id="historyListContainer"></div>
 
@@ -1382,121 +1389,107 @@
 
   <!-- Footer -->
   <footer>
-    <p>오늘 뭐 먹지? | 직장인 & 학생의 행복한 점심시간을 응원합니다 🥄</p>
-    <p style="margin-top: 6px; font-size: 0.8rem;">네이버 지도 및 카카오맵 검색 연계 | Web Audio API 자체 효과음</p>
+    <p>오늘 뭐 먹지? | 편의점 점심 연구소 (GS25 · CU · 세븐일레븐 · 이마트24)</p>
+    <p style="margin-top: 6px; font-size: 0.8rem;">내 주변 편의점 위치 연계 | Web Audio API 효과음</p>
   </footer>
 
   <script>
     /* ==========================================================================
-       1. DATABASE OF LUNCH MENUS
+       1. DATABASE OF CONVENIENCE STORE MENUS
        ========================================================================== */
     const ALL_MENUS = [
-      { id: 1, name: "제육볶음", emoji: "🍚", category: "korean", tags: ["든든", "고기"], soup: false, desc: "한국 직장인의 영원한 소울푸드! 불향 가득 매콤달콤 제육", tip: "상추쌈에 밥과 마늘 한 쌈 싸 드세요!" },
-      { id: 2, name: "돼지김치찌개", emoji: "🍲", category: "korean", tags: ["든든", "해장", "비오는날"], soup: true, desc: "돼지고기 숭덩숭덩 썰어 넣은 깊고 칼칼한 맛", tip: "라면사리 추가와 계란말이 곁들이면 천국!" },
-      { id: 3, name: "차돌된장찌개", emoji: "🍲", category: "korean", tags: ["든든", "구수"], soup: true, desc: "구수한 시골 된장에 차돌박이의 기름진 감칠맛", tip: "밥에 슥슥 비벼서 김치 얹어 먹기!" },
-      { id: 4, name: "해물순두부찌개", emoji: "🍲", category: "korean", tags: ["해장", "얼큰", "비오는날"], soup: true, desc: "보글보글 뚝배기에 날계란 톡! 부드럽고 매콤한 힐링", tip: "돌솥밥 숭늉까지 긁어먹으면 완벽!" },
-      { id: 5, name: "뚝배기불고기", emoji: "🥩", category: "korean", tags: ["든든", "달콤"], soup: true, desc: "달콤 짭조름한 간장 국물에 쫄깃한 당면 호로록", tip: "달달한 국물에 밥 비벼 먹기 최고!" },
-      { id: 6, name: "돌솥비빔밥", emoji: "🥗", category: "korean", tags: ["든든", "야채", "건강"], soup: false, desc: "각종 나물과 고추장의 조화, 지글지글 고소한 누룽지", tip: "참기름 한 바퀴 더 두르면 고소함 폭발!" },
-      { id: 7, name: "뼈해장국", emoji: "🍖", category: "korean", tags: ["해장", "든든", "비오는날"], soup: true, desc: "푹 고아낸 등뼈에서 살코기가 사르르 분리되는 진국", tip: "겨자 소스에 고기 콕 찍어 먹기!" },
-      { id: 8, name: "부대찌개", emoji: "🥓", category: "korean", tags: ["든든", "친구랑"], soup: true, desc: "햄, 소시지, 치즈, 김치가 어우러진 마성의 국물", tip: "라면사리는 기본, 햄 사리 추가 추천!" },
-      { id: 9, name: "갈비탕", emoji: "🥣", category: "korean", tags: ["든든", "플렉스"], soup: true, desc: "맑고 진한 소갈비 육수에 큼직한 왕갈비 뜯는 재미", tip: "기운 딸릴 때 최고의 든든한 보양식!" },
-      { id: 10, name: "설렁탕 & 깍두기", emoji: "🥣", category: "korean", tags: ["든든", "속편함"], soup: true, desc: "뽀얗고 진한 사골 육수에 소면과 잘 익은 깍두기", tip: "깍두기 국물 살짝 부어 먹으면 감칠맛 두 배!" },
-      { id: 11, name: "바지락칼국수", emoji: "🍜", category: "korean", tags: ["비오는날", "시원"], soup: true, desc: "탱글한 칼국수 면발에 시원 칼칼한 바지락 육수", tip: "갓 담근 알싸한 겉절이 김치와 찰떡궁합!" },
-      { id: 12, name: "항아리수제비", emoji: "🥣", category: "korean", tags: ["비오는날", "정겨움"], soup: true, desc: "쫄깃쫄깃 손으로 뜯은 반죽과 진한 멸치 육수의 온기", tip: "비 오거나 쌀쌀할 때 무조건 생각나는 맛!" },
-      { id: 13, name: "보쌈정식", emoji: "🥩", category: "korean", tags: ["든든", "고기"], soup: false, desc: "야들야들 수육과 매콤달콤 무말랭이 보쌈김치", tip: "점심시간 1인 보쌈으로 깔끔하게 즐기기!" },
-      { id: 14, name: "생선구이백반", emoji: "🐟", category: "korean", tags: ["건강", "든든"], soup: false, desc: "노릇노릇 바삭하게 구워진 고등어와 삼치의 담백함", tip: "와사비 간장에 콕 찍어 흰쌀밥 위에 얹기!" },
-      { id: 15, name: "콩나물국밥", emoji: "🍲", category: "korean", tags: ["해장", "스피드"], soup: true, desc: "아삭한 콩나물과 시원한 육수, 수란에 김가루 솔솔", tip: "전날 한잔했다면 망설임 없는 원픽!" },
-      { id: 16, name: "순대국밥", emoji: "🍲", category: "korean", tags: ["해장", "든든"], soup: true, desc: "뽀얀 들깨 육수에 토실토실 순대와 머릿고기 가득", tip: "새우젓으로 간하고 들깨가루 팍팍!" },
-      { id: 17, name: "안동찜닭", emoji: "🍗", category: "korean", tags: ["친구랑", "달콤"], soup: false, desc: "쫄깃한 당면과 포슬한 감자, 짭조름한 간장 닭고기", tip: "남은 양념에 밥 비벼 먹는 건 필수!" },
-      { id: 18, name: "철판닭갈비", emoji: "🍗", category: "korean", tags: ["친구랑", "매운맛"], soup: false, desc: "철판에서 매콤하게 볶아내는 닭고기와 양배추", tip: "마지막에 날치알 치즈 볶음밥 절대 사수!" },
-      { id: 19, name: "우렁쌈밥", emoji: "🥬", category: "korean", tags: ["건강", "야채"], soup: false, desc: "신선한 쌈채소 한가득에 쫄깃한 우렁된장 듬뿍", tip: "건강하고 상쾌하게 배부르고 싶을 때!" },
+      // 꿀조합 세트
+      { id: 1, name: "전설의 마크정식", emoji: "🥘", category: "combo", tags: ["꿀조합", "매운맛", "치즈"], cook: "microwave", desc: "자이언트 떡볶이 + 콕콕 스파게티 + 스트링치즈 + 소시지", recipe: "떡볶이와 라면을 먼저 익혀 섞은 후, 소시지와 스트링치즈를 찢어 올려 레인지 1분 30초 돌려주세요!" },
+      { id: 2, name: "참치마요 삼김 + 육개장 사발면", emoji: "🍜", category: "combo", tags: ["가성비", "스피드", "해장"], cook: "hotwater", desc: "3,500원으로 끝내는 한국인의 영원한 소울 콤보", recipe: "라면 면발을 다 먹은 후 남은 얼큰한 국물에 참치마요 삼김을 넣고 슥슥 비벼 국밥처럼 드세요!" },
+      { id: 3, name: "화끈한 불닭게티", emoji: "🍝", category: "combo", tags: ["꿀조합", "매운맛"], cook: "hotwater", desc: "불닭볶음면 + 짜짜로니/짜파게티 범벅 + 계란", recipe: "두 라면을 함께 끓여 물을 조금 남기고, 불닭소스 2/3와 짜장스프를 섞어 비비면 매콤달콤 천국!" },
+      { id: 4, name: "컵누들 매콤 계란찜 세트", emoji: "🥚", category: "combo", tags: ["다이어트", "가성비", "꿀조합"], cook: "microwave", desc: "매콤 컵누들 + 날계란 1알 + 삼각김밥", recipe: "컵누들 면을 먹고 남은 국물에 계란을 풀어서 전자레인지에 2분 돌리면 몽글몽글 푸딩 계란찜 완성!" },
+      { id: 5, name: "치즈불닭 삼김 볶음밥", emoji: "🧀", category: "combo", tags: ["꿀조합", "매운맛", "치즈"], cook: "microwave", desc: "불닭볶음면 + 전주비빔 삼각김밥 + 스트링치즈", recipe: "불닭면을 먹고 남은 양념에 전주비빔 삼김을 넣고 치즈 얹어 렌지 1분! 편의점 볶음밥의 끝판왕." },
+      { id: 6, name: "사리곰탕 떡만둣국", emoji: "🥟", category: "combo", tags: ["든든", "해장", "꿀조합"], cook: "microwave", desc: "사리곰탕 컵라면 + 편의점 냉동만두 + 후추 톡톡", recipe: "사리곰탕에 냉동 비비고 왕교자를 2~3개 넣고 뜨거운 물 부어 레인지 2분 돌리면 즉석 만둣국 탄생!" },
+      { id: 7, name: "신라면 투움바 파스타", emoji: "🍝", category: "combo", tags: ["꿀조합", "플렉스"], cook: "microwave", desc: "신라면 소컵 + 편의점 우유 1팩 + 체다치즈 2장", recipe: "면을 살짝 익힌 후 물을 버리고 우유 150ml, 분말스프 반, 치즈 2장 올려 렌지 2분 돌리면 아웃백 투움바 맛!" },
+      { id: 8, name: "치킨버거 & 핫바 & 콜라 세트", emoji: "🍔", category: "combo", tags: ["든든", "스피드"], cook: "microwave", desc: "두툼한 불고기버거 + 숯불 핫바 + 얼음컵 콜라", recipe: "버거는 40초, 핫바는 30초 살짝 데워 함께 먹으면 웬만한 패스트푸드 세트보다 든든합니다." },
 
-      /* 중식 */
-      { id: 20, name: "짜장면", emoji: "🍜", category: "chinese", tags: ["스피드", "인기"], soup: false, desc: "달콤 짭조름한 춘장 소스와 쫄깃한 면발의 국민 중식", tip: "고춧가루 톡톡 쳐서 단무지와 함께!" },
-      { id: 21, name: "해물짬뽕", emoji: "🍜", category: "chinese", tags: ["해장", "매운맛", "비오는날"], soup: true, desc: "불향 가득 채소와 오징어, 홍합의 얼큰한 불맛 국물", tip: "면 다 먹고 공깃밥 말아 짬뽕밥 만들기!" },
-      { id: 22, name: "중화볶음밥", emoji: "🍛", category: "chinese", tags: ["든든", "스피드"], soup: false, desc: "고슬고슬 볶아낸 밥에 짜장 소스와 짬뽕 국물 세트", tip: "반숙 계란 프라이 노른자 터뜨려 비비기!" },
-      { id: 23, name: "마라탕", emoji: "🥘", category: "chinese", tags: ["매운맛", "인기", "친구랑"], soup: true, desc: "원하는 재료를 직접 골라 담는 알싸한 마라의 중독성", tip: "옥수수면과 분모자, 소고기는 필수 선택!" },
-      { id: 24, name: "마파두부덮밥", emoji: "🍛", category: "chinese", tags: ["매운맛", "스피드"], soup: false, desc: "부드러운 연두부와 알싸한 사천 소스의 밥도둑", tip: "숟가락으로 슥슥 비벼 단숨에 순삭!" },
-      { id: 25, name: "꿔바로우 & 군만두", emoji: "🥟", category: "chinese", tags: ["친구랑", "고기"], soup: false, desc: "새콤달콤 소스에 찹쌀 튀김옷의 바삭쫀득한 식감", tip: "짜장/짬뽕 시킬 때 사이드로 나눠먹기 최고!" },
+      // 도시락 코너
+      { id: 9, name: "혜자로운 제육볶음 도시락", emoji: "🍱", category: "lunchbox", tags: ["든든", "가성비"], cook: "microwave", desc: "불향 가득 제육과 계란후라이, 볶음김치의 알찬 구성", recipe: "뚜껑을 완전히 떼어내고 전자레인지(1000W 기준) 1분 40초 돌려 따끈따끈하게 드세요." },
+      { id: 10, name: "백종원 11찬 한판 도시락", emoji: "🍱", category: "lunchbox", tags: ["든든", "가성비"], cook: "microwave", desc: "고기반찬부터 나물까지 10가지가 넘는 푸짐한 구성", recipe: "반찬이 다양하니 밥 한 숟갈에 반찬 하나씩 골고루 즐기기 최고입니다!" },
+      { id: 11, name: "두툼 수제 등심돈카츠 도시락", emoji: "🍱", category: "lunchbox", tags: ["든든", "고기"], cook: "microwave", desc: "바삭하고 두툼한 등심 돈까스에 특제 브라운 소스", recipe: "소스를 골고루 뿌려 레인지에 1분 30초 데우면 바삭촉촉한 경양식 돈까스 완성!" },
+      { id: 12, name: "대용량 치킨마요 덮밥", emoji: "🍗", category: "lunchbox", tags: ["스피드", "가성비"], cook: "microwave", desc: "치킨 가라아게에 달콤 데리야끼와 고소한 마요네즈 샤워", recipe: "밥과 치킨을 먼저 렌지 1분 돌린 뒤 동봉된 소스와 김가루를 비벼 드세요!" },
+      { id: 13, name: "소불고기 & 너비아니 정식", emoji: "🥩", category: "lunchbox", tags: ["든든", "달콤"], cook: "microwave", desc: "달콤짭조름한 소불고기와 쫄깃한 너비아니 구이", recipe: "달달한 고기 국물을 밥 위에 살짝 얹어 슥슥 비벼 먹으면 밥도둑!" },
+      { id: 14, name: "반반 치킨강정 도시락", emoji: "🍗", category: "lunchbox", tags: ["든든", "친구랑"], cook: "microwave", desc: "매콤 양념치킨과 달콤 간장치킨이 반반 꽉 찬 도시락", recipe: "사이드로 단무지나 볶음김치를 곁들이면 느끼함 없이 순삭!" },
 
-      /* 일식 */
-      { id: 26, name: "등심 돈카츠", emoji: "🍱", category: "japanese", tags: ["든든", "바삭", "고기"], soup: false, desc: "황금빛 겉바속촉 튀김옷 속 두툼하고 육즙 가득한 등심", tip: "생와사비와 핑크솔트 살짝 얹어 먹기!" },
-      { id: 27, name: "일본 돈코츠 라멘", emoji: "🍜", category: "japanese", tags: ["진함", "국물"], soup: true, desc: "진하게 우려낸 돼지 사골 육수에 불향 차슈와 반숙란", tip: "생마늘 빻아 넣으면 국물 감칠맛 극대화!" },
-      { id: 28, name: "모둠 초밥 (스시)", emoji: "🍣", category: "japanese", tags: ["깔끔", "플렉스"], soup: false, desc: "신선한 활어, 연어, 참치가 밥알 위에 살포시", tip: "기분 내고 싶은 날 나를 위한 특급 선물!" },
-      { id: 29, name: "생연어덮밥 (사케동)", emoji: "🍣", category: "japanese", tags: ["깔끔", "부드러움"], soup: false, desc: "주홍빛 생연어의 고소함과 짭조름한 쯔유 밥의 조화", tip: "비비지 말고 밥 위에 연어와 무순 얹어 한 입!" },
-      { id: 30, name: "가츠동 / 규동", emoji: "🍱", category: "japanese", tags: ["스피드", "달콤"], soup: false, desc: "달콤한 쯔유 소스와 포슬포슬 계란이 올라간 덮밥", tip: "시치미 살짝 뿌려 매콤함 더하기!" },
-      { id: 31, name: "바삭바삭 텐동", emoji: "🍤", category: "japanese", tags: ["바삭", "플렉스"], soup: false, desc: "새우, 김, 꽈리고추 튀김이 산처럼 쌓인 튀김덮밥", tip: "튀김은 뚜껑에 덜고 온천계란에 밥 비비기!" },
-      { id: 32, name: "일본식 카레라이스", emoji: "🍛", category: "japanese", tags: ["진함", "스피드"], soup: false, desc: "오랜 시간 볶은 양파의 단맛과 진한 카레의 풍미", tip: "바삭한 마늘 후레이크 토핑 필수!" },
-      { id: 33, name: "냉모밀 / 판모밀", emoji: "🍜", category: "japanese", tags: ["가볍게", "시원", "스피드"], soup: true, desc: "살얼음 동동 띄운 쯔유에 고추냉이와 무즙 듬뿍", tip: "더운 날이나 입맛 없을 때 시원한 구원투수!" },
+      // 삼각김밥 & 김밥 & 주먹밥
+      { id: 15, name: "빅 참치마요 삼각김밥", emoji: "🍙", category: "samgim", tags: ["가성비", "스피드"], cook: "ready", desc: "절대 실패할 수 없는 삼김계의 영원한 판매량 1위", recipe: "단독으로 먹어도 좋고, 컵라면 국물에 적셔 먹으면 100배 맛있습니다." },
+      { id: 16, name: "전주비빔 삼각김밥", emoji: "🍙", category: "samgim", tags: ["가성비", "매콤"], cook: "ready", desc: "매콤달콤한 고추장 비빔밥에 고기 고명이 쏙", recipe: "전자레인지에 딱 20초만 돌리면 밥알이 갓 지은 밥처럼 찰지고 따뜻해집니다." },
+      { id: 17, name: "화끈한 불닭마요 삼각김밥", emoji: "🍙", category: "samgim", tags: ["매운맛", "가성비"], cook: "ready", desc: "매운 불닭소스와 부드러운 마요네즈가 꽉 찬 매콤 삼김", recipe: "매울 땐 시원한 쿨피스나 바나나우유와 함께 곁들이세요!" },
+      { id: 18, name: "통스팸 참치마요 줄김밥", emoji: "🌯", category: "samgim", tags: ["든든", "스피드"], cook: "ready", desc: "두툼한 스팸 햄과 고소한 참치마요가 꽉 들어찬 프리미엄 김밥", recipe: "전자레인지에 포장지 끝을 살짝 뜯고 25초 돌려 드시면 김이 촉촉해집니다." },
+      { id: 19, name: "통돈까스 롱김밥", emoji: "🍱", category: "samgim", tags: ["든든", "고기"], cook: "ready", desc: "바삭한 돈까스가 머리부터 발끝까지 통으로 들어간 롱김밥", recipe: "돈까스 소스의 달콤함과 피클의 아삭함이 든든한 식사를 완성해줍니다." },
+      { id: 20, name: "치즈 닭갈비 둥근 주먹밥", emoji: "🍙", category: "samgim", tags: ["매운맛", "치즈"], cook: "microwave", desc: "매콤한 닭갈비 볶음밥 속에 고소한 모짜렐라 치즈가 가득", recipe: "치즈가 완전히 녹을 수 있게 전자레인지 40초 돌려서 치즈를 늘려 드세요!" },
 
-      /* 양식 / 패스트 */
-      { id: 34, name: "수제버거 & 프렌치프라이", emoji: "🍔", category: "western", tags: ["고기", "스피드", "인기"], soup: false, desc: "육즙 뚝뚝 떨어지는 패티와 멜팅 치즈의 묵직한 조화", tip: "감자튀김은 케첩 반, 마요 반 찍먹!" },
-      { id: 35, name: "매콤 로제 파스타", emoji: "🍝", category: "western", tags: ["친구랑", "인기"], soup: false, desc: "토마토의 산뜻함과 크림의 고소함에 매콤한 킥", tip: "식전빵 남겨서 소스 싹싹 긁어먹기!" },
-      { id: 36, name: "마늘 알리오올리오", emoji: "🍝", category: "western", tags: ["깔끔"], soup: false, desc: "올리브유에 노릇하게 구운 마늘향과 페페론치노", tip: "느끼하지 않고 깔끔한 오일 파스타의 정석!" },
-      { id: 37, name: "화덕 고르곤졸라 피자", emoji: "🍕", category: "western", tags: ["친구랑", "치즈"], soup: false, desc: "도우는 쫄깃하고 치즈는 듬뿍, 달콤한 꿀에 찍먹", tip: "팀원들과 함께 나눠먹기 딱 좋은 메뉴!" },
-      { id: 38, name: "서브웨이 / 클럽 샌드위치", emoji: "🥪", category: "western", tags: ["다이어트", "스피드", "가볍게"], soup: false, desc: "신선한 채소와 단백질 듬뿍, 가장 빠르고 산뜻한 식사", tip: "다이어트 중이라면 올리브오일 + 후추 조합!" },
-      { id: 39, name: "연어 아보카도 포케", emoji: "🥗", category: "diet", tags: ["다이어트", "건강", "깔끔"], soup: false, desc: "현미밥 위에 신선한 연어와 아보카도, 채소가 가득", tip: "더부룩함 제로! 오후 업무 집중력 200%!" },
+      // 컵라면 & 면류
+      { id: 21, name: "육개장 사발면 & 단무지", emoji: "🍜", category: "ramen", tags: ["가성비", "해장", "스피드"], cook: "hotwater", desc: "얇고 꼬들꼬들한 면발에 칼칼하고 시원한 국물", recipe: "물 붓고 딱 3분! 뚜껑을 고깔모자 모양으로 접어 면을 얹어 호로록 드세요." },
+      { id: 22, name: "오리지널 불닭볶음면", emoji: "🍜", category: "ramen", tags: ["매운맛", "스피드"], cook: "hotwater", desc: "스트레스 한 방에 증발시키는 극강의 매콤 화끈함", recipe: "물을 8스푼 정도 남기고 소스를 비벼야 퍽퍽하지 않고 윤기나게 비벼집니다!" },
+      { id: 23, name: "까르보 불닭볶음면", emoji: "🍜", category: "ramen", tags: ["매운맛", "치즈"], cook: "hotwater", desc: "부드러운 크림 분말과 매콤 불닭소스의 황홀한 밸런스", recipe: "스트링치즈나 슬라이스 치즈 1장을 추가해서 비비면 꾸덕함이 2배!" },
+      { id: 24, name: "참깨라면 & 고소한 계란블럭", emoji: "🍜", category: "ramen", tags: ["고소", "해장"], cook: "hotwater", desc: "고소한 참기름 유성스프와 부드러운 계란블럭의 조화", recipe: "유성스프는 꼭 조리가 다 끝난 후 먹기 직전에 둘러주어야 향이 살아납니다!" },
+      { id: 25, name: "오모리 김치찌개 라면", emoji: "🍜", category: "ramen", tags: ["해장", "든든"], cook: "hotwater", desc: "숙성 묵은지 김치 파우치가 통째로 들어간 칼칼한 찌개라면", recipe: "진짜 묵은지가 씹히는 국물이라 밥 한 공기 말아먹으면 완벽한 김치찌개 식사!" },
+      { id: 26, name: "튀김우동 큰사발", emoji: "🍜", category: "ramen", tags: ["속편함", "스피드"], cook: "hotwater", desc: "바삭한 튀김 후레이크와 짭조름하고 맑은 가쓰오 우동 국물", recipe: "자극적이지 않고 속 편한 점심을 원할 때 최고의 선택!" },
+      { id: 27, name: "추억의 콕콕콕 스파게티", emoji: "🍝", category: "ramen", tags: ["달콤새콤", "스피드"], cook: "hotwater", desc: "새콤달콤 토마토 소스에 옥수수 콘이 톡톡 터지는 추억의 맛", recipe: "삼각김밥이나 핫바와 함께 곁들여 먹는 국민 사이드 라면!" },
+      { id: 28, name: "알싸한 마라탕 컵라면", emoji: "🥘", category: "ramen", tags: ["매운맛", "이색"], cook: "hotwater", desc: "편의점에서 간편하게 즐기는 혀끝 얼얼한 정통 마라탕", recipe: "소시지나 스트링치즈를 썰어 넣으면 더욱 풍성한 마라탕으로 변신!" },
 
-      /* 분식 */
-      { id: 40, name: "떡튀순 세트 (떡볶이+튀김+순대)", emoji: "🍢", category: "snack", tags: ["매운맛", "친구랑", "스피드"], soup: false, desc: "매콤달콤 떡볶이 국물에 바삭한 김말이와 순대 푹 찍먹", tip: "삶은 계란 으깨서 국물 비벼 먹기!" },
-      { id: 41, name: "참치김밥 & 신라면", emoji: "🍜", category: "snack", tags: ["스피드", "가성비"], soup: true, desc: "점심시간 15분 컷! 고소한 참치김밥과 얼큰한 라면", tip: "시간 없을 때 가장 든든하고 확실한 조합!" },
-      { id: 42, name: "쫄면 & 군만두", emoji: "🥟", category: "snack", tags: ["매운맛", "스피드"], soup: false, desc: "새콤달콤 매콤 쫄깃한 쫄면에 노릇노릇 군만두", tip: "입맛 잃었을 때 침샘 자극 1등 공신!" },
-      { id: 43, name: "치즈 라볶이", emoji: "🧀", category: "snack", tags: ["매운맛", "치즈"], soup: false, desc: "매콤한 양념 머금은 꼬들꼬들 라면사리에 녹아내린 치즈", tip: "단무지 한 장 얹어 돌돌 말아먹기!" },
-      { id: 44, name: "치킨마요 덮밥", emoji: "🍱", category: "snack", tags: ["스피드", "가성비"], soup: false, desc: "바삭한 치킨 가라아게에 달콤 짭짤 데리야끼와 마요네즈", tip: "학창 시절 추억 소환하는 마성의 맛!" },
+      // 버거 & 샌드위치 & 핫바
+      { id: 29, name: "폭신폭신 에그 듬뿍 샌드위치", emoji: "🥪", category: "burger", tags: ["스피드", "가볍게"], cook: "ready", desc: "부드럽고 달콤한 계란 샐러드가 식빵 사이에 빈틈없이 가득", recipe: "우유나 카페라떼와 함께 먹으면 브런치 카페 부럽지 않은 조합!" },
+      { id: 30, name: "케이준 치킨 & 샐러드 샌드위치", emoji: "🥪", category: "burger", tags: ["스피드", "신선"], cook: "ready", desc: "매콤 짭짤한 케이준 치킨 텐더와 아삭한 양상추의 산뜻함", recipe: "간단하면서도 신선하게 점심을 해결하고 싶을 때 제격!" },
+      { id: 31, name: "숯불 불고기 더블패티 버거", emoji: "🍔", category: "burger", tags: ["고기", "스피드"], cook: "microwave", desc: "진한 숯불 데리야끼 소스에 패티가 2장 들어간 든든 버거", recipe: "전자레인지에 딱 40초 돌리면 치즈와 소스가 촉촉하게 녹아내립니다." },
+      { id: 32, name: "치즈 불닭 브리또", emoji: "🌯", category: "burger", tags: ["매운맛", "치즈"], cook: "microwave", desc: "또띠아 속에 매콤한 닭고기와 모짜렐라 치즈가 듬뿍", recipe: "손으로 쥐고 한 손으로 깔끔하게 먹을 수 있어 바쁜 점심에 최고!" },
+      { id: 33, name: "의성마늘 매콤 프랑크 핫바", emoji: "🥓", category: "burger", tags: ["가성비", "스피드"], cook: "microwave", desc: "뽀득 소리 나게 터지는 육즙과 은은한 알싸 마늘향", recipe: "렌지에 30초 돌려 케첩이나 머스타드 뿌려 드세요." },
 
-      /* 아시안 / 기타 */
-      { id: 45, name: "베트남 양지 쌀국수", emoji: "🍜", category: "asian", tags: ["해장", "시원", "비오는날"], soup: true, desc: "맑고 깊은 소고기 육수에 아삭한 숙주와 부드러운 쌀면", tip: "스리라차 칠리소스와 해선장 반반 찍먹!" },
-      { id: 46, name: "베트남 분짜 (Bún chả)", emoji: "🥗", category: "asian", tags: ["새콤달콤", "고기"], soup: false, desc: "숯불 돼지고기와 쌀국수를 새콤달콤 느억맘 소스에 퐁당", tip: "더운 날 입맛 확 살려주는 상큼한 별미!" },
-      { id: 47, name: "태국 새우 팟타이", emoji: "🍜", category: "asian", tags: ["단짠", "볶음"], soup: false, desc: "새우와 계란, 숙주를 타마린드 소스에 볶아 땅콩가루 솔솔", tip: "라임 즙 살짝 짜서 뿌려먹으면 감칠맛 업!" },
-      { id: 48, name: "인도 버터치킨커리 & 난", emoji: "🍛", category: "asian", tags: ["친구랑", "플렉스"], soup: false, desc: "부드럽고 크리미한 커리에 화덕에서 갓 구운 갈릭난 찢어 찍먹", tip: "난은 무조건 리필 각!" },
-      { id: 49, name: "멕시칸 타코 & 부리또", emoji: "🌮", category: "asian", tags: ["이색", "스피드"], soup: false, desc: "신선한 살사, 고기, 치즈, 과카몰리가 또띠아에 듬뿍", tip: "손으로 쥐고 와구와구 베어 무는 재미!" },
-      { id: 50, name: "대만 우육면", emoji: "🍜", category: "asian", tags: ["진함", "비오는날"], soup: true, desc: "야들야들한 소고기 덩어리와 향긋한 청경채, 진한 육수", tip: "쏸차이(갓절임) 듬뿍 넣어 먹으면 현지 여행 온 기분!" }
+      // 다이어트 / 단백질 헬스 식단
+      { id: 34, name: "훈제 닭가슴살 & 감동란 2알", emoji: "🥗", category: "diet", tags: ["다이어트", "단백질"], cook: "microwave", desc: "단백질 30g 완벽 충전! 다이어터와 헬스인의 국민 식단", recipe: "짭조름하게 간이 밴 촉촉한 감동란 노른자와 부드러운 닭가슴살의 만남!" },
+      { id: 35, name: "닭가슴살 소시지 & 바나나 & 아몬드브리즈", emoji: "🍌", category: "diet", tags: ["다이어트", "클린"], cook: "microwave", desc: "칼로리는 낮추고 포만감은 꽉 채우는 초깔끔 다이어트 세트", recipe: "더부룩함 제로! 점심 먹고 식곤증 없이 산뜻하게 일할 수 있습니다." },
+      { id: 36, name: "리코타 치즈 샐러드볼 & 닭가슴살 큐브", emoji: "🥗", category: "diet", tags: ["다이어트", "신선"], cook: "ready", desc: "신선한 양상추, 방울토마토, 고소한 리코타 치즈와 닭가슴살", recipe: "발사믹 드레싱을 가볍게 둘러 아삭하게 즐기세요." },
+
+      // 디저트 / 후식 보너스
+      { id: 37, name: "연세우유 생크림빵 & 얼음컵 아아", emoji: "🥯", category: "combo", tags: ["달콤", "플렉스"], cook: "ready", desc: "반으로 가르면 쏟아져 나오는 폭신폭신 달콤한 우유크림", recipe: "쓴맛의 아이스 아메리카노와 달콤한 생크림빵은 천생연분!" }
     ];
 
     /* ==========================================================================
-       2. REEL DATA FOR SLOT MACHINE
+       2. REEL DATA FOR 3-REEL SLOT MACHINE
        ========================================================================== */
-    const SLOT_MENUS = [
-      { emoji: "🥩", title: "제육볶음" },
-      { emoji: "🍲", title: "돼지김치찌개" },
-      { emoji: "🍱", title: "수제돈카츠" },
-      { emoji: "🍜", title: "베트남 쌀국수" },
-      { emoji: "🍔", title: "치즈 수제버거" },
-      { emoji: "🥘", title: "얼얼한 마라탕" },
-      { emoji: "🍣", title: "모둠 초밥" },
-      { emoji: "🍜", title: "해물 짬뽕" },
-      { emoji: "🥗", title: "연어 포케" },
-      { emoji: "🍢", title: "떡튀순 분식" },
-      { emoji: "🍝", title: "로제 파스타" },
-      { emoji: "🍖", title: "뼈해장국" },
-      { emoji: "🥓", title: "모둠 부대찌개" },
-      { emoji: "🍗", title: "철판 닭갈비" }
+    const SLOT_MAINS = [
+      { emoji: "🥘", title: "전설의 마크정식" },
+      { emoji: "🍱", title: "혜자 제육도시락" },
+      { emoji: "🍜", title: "참치마요 + 육개장" },
+      { emoji: "🍝", title: "화끈한 불닭게티" },
+      { emoji: "🍱", title: "백종원 한판도시락" },
+      { emoji: "🍔", title: "더블패티 불고기버거" },
+      { emoji: "🍜", title: "사리곰탕 만둣국" },
+      { emoji: "🥪", title: "에그듬뿍 샌드위치" },
+      { emoji: "🥗", title: "닭가슴살 & 감동란" },
+      { emoji: "🥟", title: "오모리 김치찌개면" }
     ];
 
-    const SLOT_WHOS = [
-      { emoji: "🧘‍♂️", title: "자유로운 혼밥" },
-      { emoji: "👥", title: "든든한 팀원들과" },
-      { emoji: "🤝", title: "옆자리 단짝 동료와" },
-      { emoji: "👔", title: "오늘은 팀장님과" },
-      { emoji: "🎧", title: "이어폰 꽂고 힐링" },
-      { emoji: "🎒", title: "친한 동기들과" },
-      { emoji: "🙋", title: "시간 되는 누구든" },
-      { emoji: "😋", title: "회사 맛잘알과 함께" }
+    const SLOT_SIDES = [
+      { emoji: "🧀", title: "스트링치즈 찢먹" },
+      { emoji: "🥚", title: "촉촉한 감동란 1알" },
+      { emoji: "🥓", title: "의성마늘 핫바" },
+      { emoji: "🍙", title: "전주비빔 삼각김밥" },
+      { emoji: "🥟", title: "비비고 왕만두 2알" },
+      { emoji: "🥬", title: "종가집 볶음김치" },
+      { emoji: "🌭", title: "빅 프랑크 소시지" },
+      { emoji: "🍟", title: "해시브라운 구이" }
     ];
 
-    const SLOT_MISSIONS = [
-      { emoji: "☕", title: "식후 커피 가위바위보" },
-      { emoji: "🍦", title: "후식 아이스크림 쏘기" },
-      { emoji: "☀️", title: "식후 햇살 산책 15분" },
-      { emoji: "💳", title: "법카 찬스 조심스레 건의" },
-      { emoji: "🥟", title: "사이드 메뉴 1개 추가!" },
-      { emoji: "🥤", title: "영수증 리뷰 음료 받기" },
-      { emoji: "🍪", title: "오후 간식 미리 사두기" },
-      { emoji: "🧘", title: "식후 스트레칭 5분" }
+    const SLOT_DRINKS = [
+      { emoji: "☕", title: "얼음컵 빅아메리카노" },
+      { emoji: "🍌", title: "뚱바 단지 바나나우유" },
+      { emoji: "🥤", title: "얼음컵 제로콜라" },
+      { emoji: "🥯", title: "연세우유 생크림빵" },
+      { emoji: "🍫", title: "진한 초코에몽" },
+      { emoji: "🍑", title: "복숭아 아이스티 얼음컵" },
+      { emoji: "🍦", title: "편의점 붕어싸만코" },
+      { emoji: "🥛", title: "고소한 서울우유" }
     ];
 
     /* ==========================================================================
-       3. WEB AUDIO API SYNTHESIZER (No external files needed)
+       3. WEB AUDIO API SYNTHESIZER
        ========================================================================== */
     class SoundEngine {
       constructor() {
@@ -1522,8 +1515,8 @@
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime(800, this.ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.04);
+          osc.frequency.setValueAtTime(880, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(350, this.ctx.currentTime + 0.04);
           gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.04);
           osc.connect(gain);
@@ -1562,8 +1555,8 @@
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime(200, this.ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(600, this.ctx.currentTime + 0.15);
+          osc.frequency.setValueAtTime(220, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(660, this.ctx.currentTime + 0.15);
           gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
           osc.connect(gain);
@@ -1592,7 +1585,7 @@
         this.canvas.height = window.innerHeight;
       }
       blast() {
-        const colors = ["#FF5722", "#FFA000", "#FFD54F", "#4CAF50", "#2196F3", "#E91E63", "#9C27B0"];
+        const colors = ["#00B14F", "#FF6F00", "#2979FF", "#FFD600", "#FF1744", "#00E676"];
         for (let i = 0; i < 90; i++) {
           this.particles.push({
             x: this.canvas.width / 2 + (Math.random() - 0.5) * 200,
@@ -1647,18 +1640,19 @@
        5. STATE MANAGEMENT
        ========================================================================== */
     const State = {
-      theme: localStorage.getItem("lunch_theme") || "light",
-      sound: localStorage.getItem("lunch_sound") !== "false",
-      history: JSON.parse(localStorage.getItem("lunch_history") || "[]"),
-      wheelItems: JSON.parse(localStorage.getItem("lunch_wheel_items") || "null") || [
-        "제육볶음", "돼지김치찌개", "등심 돈카츠", "일본 돈코츠 라멘", "해물순두부찌개",
-        "수제버거 & 프렌치프라이", "베트남 양지 쌀국수", "짜장면", "마라탕", "연어 아보카도 포케"
+      theme: localStorage.getItem("cvs_theme") || "light",
+      sound: localStorage.getItem("cvs_sound") !== "false",
+      history: JSON.parse(localStorage.getItem("cvs_history") || "[]"),
+      wheelItems: JSON.parse(localStorage.getItem("cvs_wheel_items") || "null") || [
+        "전설의 마크정식", "참치마요+육개장", "혜자 제육도시락", "화끈한 불닭게티",
+        "백종원 한판도시락", "사리곰탕 만둣국", "에그듬뿍 샌드위치", "치즈불닭 삼김밥",
+        "닭가슴살&감동란", "오모리 김치라면"
       ],
       currentWheelAngle: 0,
       isWheelSpinning: false,
       isSlotsSpinning: false,
 
-      // Tournament State
+      // Tournament
       tournamentRounds: 8,
       tournamentBracket: [],
       tournamentCurrentRoundMatches: [],
@@ -1670,7 +1664,7 @@
     document.documentElement.setAttribute("data-theme", State.theme);
 
     /* ==========================================================================
-       6. UI UTILITIES & TOAST & MODAL
+       6. UI UTILITIES & MODAL
        ========================================================================== */
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1688,19 +1682,19 @@
       };
       State.history.unshift(item);
       if (State.history.length > 30) State.history.pop();
-      localStorage.setItem("lunch_history", JSON.stringify(State.history));
+      localStorage.setItem("cvs_history", JSON.stringify(State.history));
     }
 
-    function openResultModal(menu, badgeText = "🎉 오늘의 점심 추천!") {
+    function openResultModal(menu, badgeText = "🏪 오늘의 편의점 추천!") {
       addHistory(menu);
       sound.playFanfare();
       confetti.blast();
 
       const modal = document.getElementById("resultModal");
       document.getElementById("modalBadge").textContent = badgeText;
-      document.getElementById("modalEmoji").textContent = menu.emoji || "🍱";
+      document.getElementById("modalEmoji").textContent = menu.emoji || "🏪";
       document.getElementById("modalName").textContent = menu.name;
-      document.getElementById("modalDesc").textContent = menu.desc || "오늘 점심으로 강력 추천하는 메뉴입니다!";
+      document.getElementById("modalDesc").textContent = menu.desc || "오늘 점심 편의점 원픽 메뉴!";
       
       const tagsContainer = document.getElementById("modalTags");
       tagsContainer.innerHTML = "";
@@ -1713,20 +1707,18 @@
         });
       }
 
-      document.getElementById("modalTip").innerHTML = `<strong>💡 추천 꿀팁:</strong> ${menu.tip || "점심 맛있게 드세요!"}`;
-
-      // Map Links
-      const q = encodeURIComponent("내주변 " + menu.name);
-      document.getElementById("modalNaverMap").href = `https://map.naver.com/p/search/${q}`;
-      document.getElementById("modalKakaoMap").href = `https://map.kakao.com/?q=${q}`;
+      document.getElementById("modalRecipe").innerHTML = `
+        <strong>💡 편의점 조리 & 꿀팁:</strong>
+        ${menu.recipe || "전자레인지 조리 시간을 지켜주시면 100배 맛있습니다!"}
+      `;
 
       // Share button handler
       document.getElementById("modalShareBtn").onclick = () => {
-        const text = `[오늘 뭐 먹지? 점심 추천]\n🍱 오늘의 메뉴: ${menu.emoji || ""} ${menu.name}\n💬 한줄평: ${menu.desc}\n💡 꿀팁: ${menu.tip}\n\n우리 오늘 점심 이거 어때요? 😋`;
+        const text = `[오늘의 편의점 털이 🏪]\n메뉴: ${menu.emoji || ""} ${menu.name}\n구성: ${menu.desc}\n조리꿀팁: ${menu.recipe}\n\n오늘 점심 편의점 털러 갈 사람?! 🏃‍♂️💨`;
         navigator.clipboard.writeText(text).then(() => {
-          showToast("📋 단톡방 공유 메시지가 복사되었습니다!");
+          showToast("📋 단톡방 파티원 초대 메시지가 복사되었습니다!");
         }).catch(() => {
-          showToast("복사에 실패했습니다. 수동으로 복사해주세요.");
+          showToast("복사 실패! 수동으로 복사해주세요.");
         });
       };
 
@@ -1735,7 +1727,7 @@
         modal.classList.remove("open");
         setTimeout(() => {
           const randomAnother = ALL_MENUS[Math.floor(Math.random() * ALL_MENUS.length)];
-          openResultModal(randomAnother, "🔄 다시 뽑은 추천 메뉴!");
+          openResultModal(randomAnother, "🔄 다시 뽑은 편의점 꿀조합!");
         }, 200);
       };
 
@@ -1748,9 +1740,9 @@
     const wheelCanvas = document.getElementById("wheelCanvas");
     const wheelCtx = wheelCanvas.getContext("2d");
     const WHEEL_COLORS = [
-      "#FF5722", "#FFA000", "#4CAF50", "#00BCD4", 
-      "#3F51B5", "#9C27B0", "#E91E63", "#009688", 
-      "#FF9800", "#795548", "#607D8B", "#8BC34A"
+      "#00B14F", "#FF6F00", "#2979FF", "#FFB300", 
+      "#00C853", "#FF3D00", "#7C4DFF", "#00B0FF", 
+      "#FF9100", "#00E676"
     ];
 
     function drawWheel() {
@@ -1808,10 +1800,9 @@
       const items = State.wheelItems;
       const arc = (2 * Math.PI) / items.length;
       
-      const spins = Math.floor(Math.random() * 4) + 5; // 5~8 rounds
+      const spins = Math.floor(Math.random() * 4) + 5;
       const targetIndex = Math.floor(Math.random() * items.length);
       
-      // Arrow is at the top (angle -PI/2)
       const targetWedgeAngle = (3 * Math.PI / 2) - (targetIndex * arc) - (arc / 2);
       const totalRotation = spins * 2 * Math.PI + (targetWedgeAngle - (State.currentWheelAngle % (2 * Math.PI)));
 
@@ -1844,11 +1835,11 @@
           const chosenName = items[targetIndex];
           const matchedMenu = ALL_MENUS.find(m => m.name === chosenName) || {
             name: chosenName,
-            emoji: "🍱",
-            desc: "룰렛에서 당첨된 오늘의 운명적인 메뉴!",
-            tip: "망설이지 말고 바로 출발하세요!"
+            emoji: "🏪",
+            desc: "편의점 룰렛에서 당첨된 오늘의 운명적인 메뉴!",
+            recipe: "가까운 편의점으로 지금 바로 출발하세요!"
           };
-          openResultModal(matchedMenu, "🎯 룰렛 당첨 메뉴!");
+          openResultModal(matchedMenu, "🎯 편의점 룰렛 당첨!");
         }
       }
 
@@ -1865,8 +1856,6 @@
         let filtered;
         if (cat === "all") {
           filtered = ALL_MENUS.map(m => m.name);
-        } else if (cat === "diet") {
-          filtered = ALL_MENUS.filter(m => m.tags.includes("다이어트") || m.category === "diet").map(m => m.name);
         } else {
           filtered = ALL_MENUS.filter(m => m.category === cat).map(m => m.name);
         }
@@ -1894,9 +1883,9 @@
       const reelWho = document.querySelector("#reelWho .reel-content");
       const reelMission = document.querySelector("#reelMission .reel-content");
 
-      const targetMenu = SLOT_MENUS[Math.floor(Math.random() * SLOT_MENUS.length)];
-      const targetWho = SLOT_WHOS[Math.floor(Math.random() * SLOT_WHOS.length)];
-      const targetMission = SLOT_MISSIONS[Math.floor(Math.random() * SLOT_MISSIONS.length)];
+      const targetMain = SLOT_MAINS[Math.floor(Math.random() * SLOT_MAINS.length)];
+      const targetSide = SLOT_SIDES[Math.floor(Math.random() * SLOT_SIDES.length)];
+      const targetDrink = SLOT_DRINKS[Math.floor(Math.random() * SLOT_DRINKS.length)];
 
       let counter = 0;
       const spinInterval = setInterval(() => {
@@ -1904,42 +1893,37 @@
         sound.playTick();
 
         if (counter < 20) {
-          const m = SLOT_MENUS[Math.floor(Math.random() * SLOT_MENUS.length)];
+          const m = SLOT_MAINS[Math.floor(Math.random() * SLOT_MAINS.length)];
           reelMenu.innerHTML = `<div class="reel-emoji">${m.emoji}</div><div class="reel-title">${m.title}</div>`;
         }
         if (counter < 28) {
-          const w = SLOT_WHOS[Math.floor(Math.random() * SLOT_WHOS.length)];
-          reelWho.innerHTML = `<div class="reel-emoji">${w.emoji}</div><div class="reel-title">${w.title}</div>`;
+          const s = SLOT_SIDES[Math.floor(Math.random() * SLOT_SIDES.length)];
+          reelWho.innerHTML = `<div class="reel-emoji">${s.emoji}</div><div class="reel-title">${s.title}</div>`;
         }
         if (counter < 36) {
-          const mi = SLOT_MISSIONS[Math.floor(Math.random() * SLOT_MISSIONS.length)];
-          reelMission.innerHTML = `<div class="reel-emoji">${mi.emoji}</div><div class="reel-title">${mi.title}</div>`;
+          const d = SLOT_DRINKS[Math.floor(Math.random() * SLOT_DRINKS.length)];
+          reelMission.innerHTML = `<div class="reel-emoji">${d.emoji}</div><div class="reel-title">${d.title}</div>`;
         }
 
         if (counter === 20) {
-          reelMenu.innerHTML = `<div class="reel-emoji">${targetMenu.emoji}</div><div class="reel-title" style="color:var(--primary);">${targetMenu.title}</div>`;
+          reelMenu.innerHTML = `<div class="reel-emoji">${targetMain.emoji}</div><div class="reel-title" style="color:var(--primary);">${targetMain.title}</div>`;
         }
         if (counter === 28) {
-          reelWho.innerHTML = `<div class="reel-emoji">${targetWho.emoji}</div><div class="reel-title" style="color:var(--primary);">${targetWho.title}</div>`;
+          reelWho.innerHTML = `<div class="reel-emoji">${targetSide.emoji}</div><div class="reel-title" style="color:var(--primary);">${targetSide.title}</div>`;
         }
         if (counter === 36) {
           clearInterval(spinInterval);
-          reelMission.innerHTML = `<div class="reel-emoji">${targetMission.emoji}</div><div class="reel-title" style="color:var(--primary);">${targetMission.title}</div>`;
+          reelMission.innerHTML = `<div class="reel-emoji">${targetDrink.emoji}</div><div class="reel-title" style="color:var(--primary);">${targetDrink.title}</div>`;
           State.isSlotsSpinning = false;
           spinBtn.disabled = false;
 
-          const matchedMenu = ALL_MENUS.find(m => m.name.includes(targetMenu.title) || targetMenu.title.includes(m.name)) || {
-            name: targetMenu.title,
-            emoji: targetMenu.emoji,
-            desc: `동행: ${targetWho.title} | 미션: ${targetMission.title}`,
-            tip: "슬롯이 점지해 준 완벽한 조합입니다!"
-          };
-
           openResultModal({
-            ...matchedMenu,
-            desc: `[${targetWho.title}] 함께 가서 맛있게 드세요!`,
-            tip: `오늘의 보너스 미션: ${targetMission.title}`
-          }, "🎰 3단 슬롯머신 조합 완성!");
+            name: `${targetMain.title} + ${targetSide.title}`,
+            emoji: targetMain.emoji,
+            desc: `메인: ${targetMain.title} | 토핑: ${targetSide.title} | 음료/디저트: ${targetDrink.title}`,
+            recipe: `메인 요리에 [${targetSide.title}]를 곁들여 먹고, 후식으로 [${targetDrink.title}]를 즐기는 완벽한 편의점 3단 풀코스!`,
+            tags: ["슬롯머신조합", "풀코스", "꿀조합"]
+          }, "🎰 3단 편의점 꿀조합 완성!");
         }
       }, 70);
     }
@@ -2021,7 +2005,7 @@
         if (State.tournamentNextRoundMatches.length === 1) {
           const champion = State.tournamentNextRoundMatches[0];
           resetTournamentToStart();
-          openResultModal(champion, "🏆 점심 이상형 월드컵 최종 우승!");
+          openResultModal(champion, "🏆 편의점 월드컵 최종 우승 메뉴!");
           return;
         }
 
@@ -2039,7 +2023,7 @@
     function filterMenus() {
       const activeMood = document.querySelector("#filterMood .filter-chip.active").getAttribute("data-val");
       const activeCuisine = document.querySelector("#filterCuisine .filter-chip.active").getAttribute("data-val");
-      const activeSoup = document.querySelector("#filterSoup .filter-chip.active").getAttribute("data-val");
+      const activeCook = document.querySelector("#filterCook .filter-chip.active").getAttribute("data-val");
 
       const filtered = ALL_MENUS.filter(item => {
         if (activeMood !== "all") {
@@ -2049,9 +2033,8 @@
         if (activeCuisine !== "all" && item.category !== activeCuisine) {
           return false;
         }
-        if (activeSoup !== "all") {
-          const reqSoup = activeSoup === "true";
-          if (item.soup !== reqSoup) return false;
+        if (activeCook !== "all" && item.cook !== activeCook) {
+          return false;
         }
         return true;
       });
@@ -2062,7 +2045,7 @@
       grid.innerHTML = "";
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: var(--text-sub);">조건에 맞는 메뉴가 없습니다. 필터를 조금 더 넓혀보세요! 🍽️</div>`;
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: var(--text-sub);">조건에 맞는 메뉴가 없습니다. 필터를 넓혀보세요! 🏪</div>`;
         return;
       }
 
@@ -2076,7 +2059,7 @@
             <p>${m.desc}</p>
           </div>
         `;
-        card.onclick = () => openResultModal(m, "✨ 맞춤 필터에서 선택된 메뉴!");
+        card.onclick = () => openResultModal(m, "✨ 맞춤 필터 추천 메뉴!");
         grid.appendChild(card);
       });
     }
@@ -2094,12 +2077,12 @@
     document.getElementById("pickFromFilterBtn").addEventListener("click", () => {
       const activeMood = document.querySelector("#filterMood .filter-chip.active").getAttribute("data-val");
       const activeCuisine = document.querySelector("#filterCuisine .filter-chip.active").getAttribute("data-val");
-      const activeSoup = document.querySelector("#filterSoup .filter-chip.active").getAttribute("data-val");
+      const activeCook = document.querySelector("#filterCook .filter-chip.active").getAttribute("data-val");
 
       const filtered = ALL_MENUS.filter(item => {
         if (activeMood !== "all" && !item.tags.some(t => t.includes(activeMood))) return false;
         if (activeCuisine !== "all" && item.category !== activeCuisine) return false;
-        if (activeSoup !== "all" && item.soup !== (activeSoup === "true")) return false;
+        if (activeCook !== "all" && item.cook !== activeCook) return false;
         return true;
       });
 
@@ -2109,7 +2092,7 @@
       }
 
       const randomOne = filtered[Math.floor(Math.random() * filtered.length)];
-      openResultModal(randomOne, "🎲 스마트 필터 추천 메뉴!");
+      openResultModal(randomOne, "🎲 스마트 필터 추천 편의점 메뉴!");
     });
 
     /* ==========================================================================
@@ -2117,7 +2100,7 @@
        ========================================================================== */
     document.getElementById("quickPickBtn").addEventListener("click", () => {
       const randomMenu = ALL_MENUS[Math.floor(Math.random() * ALL_MENUS.length)];
-      openResultModal(randomMenu, "⚡ 1초 번개 추천 메뉴!");
+      openResultModal(randomMenu, "⚡ 1초 편의점 번개 꿀조합!");
     });
 
     /* ==========================================================================
@@ -2147,23 +2130,21 @@
     /* ==========================================================================
        13. HEADER CONTROLS (Theme, Sound, History)
        ========================================================================== */
-    // Theme Toggle
     const themeBtn = document.getElementById("themeToggleBtn");
     themeBtn.addEventListener("click", () => {
       State.theme = State.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", State.theme);
-      localStorage.setItem("lunch_theme", State.theme);
+      localStorage.setItem("cvs_theme", State.theme);
       themeBtn.textContent = State.theme === "dark" ? "☀️" : "🌙";
       sound.playTick();
     });
     themeBtn.textContent = State.theme === "dark" ? "☀️" : "🌙";
 
-    // Sound Toggle
     const soundBtn = document.getElementById("soundToggleBtn");
     soundBtn.addEventListener("click", () => {
       State.sound = !State.sound;
       sound.enabled = State.sound;
-      localStorage.setItem("lunch_sound", State.sound);
+      localStorage.setItem("cvs_sound", State.sound);
       soundBtn.textContent = State.sound ? "🔊" : "🔇";
       showToast(State.sound ? "효과음이 켜졌습니다 🔊" : "효과음이 꺼졌습니다 🔇");
     });
@@ -2183,7 +2164,7 @@
     });
     document.getElementById("clearHistoryBtn").addEventListener("click", () => {
       State.history = [];
-      localStorage.removeItem("lunch_history");
+      localStorage.removeItem("cvs_history");
       renderHistoryList();
       showToast("히스토리가 삭제되었습니다.");
     });
@@ -2198,19 +2179,17 @@
         const row = document.createElement("div");
         row.className = "history-item";
         row.innerHTML = `
-          <div><strong>${item.emoji || "🍱"} ${item.name}</strong></div>
+          <div><strong>${item.emoji || "🏪"} ${item.name}</strong></div>
           <div class="history-time">${item.date} ${item.time}</div>
         `;
         historyListContainer.appendChild(row);
       });
     }
 
-    // Modal Close
     document.getElementById("modalCloseBtn").addEventListener("click", () => {
       document.getElementById("resultModal").classList.remove("open");
     });
 
-    // Close Modals on background click
     document.querySelectorAll(".modal-overlay").forEach(overlay => {
       overlay.addEventListener("click", (e) => {
         if (e.target === overlay) {
@@ -2276,17 +2255,18 @@
 
     document.getElementById("resetWheelBtn").addEventListener("click", () => {
       State.wheelItems = [
-        "제육볶음", "돼지김치찌개", "등심 돈카츠", "일본 돈코츠 라멘", "해물순두부찌개",
-        "수제버거 & 프렌치프라이", "베트남 양지 쌀국수", "짜장면", "마라탕", "연어 아보카도 포케"
+        "전설의 마크정식", "참치마요+육개장", "혜자 제육도시락", "화끈한 불닭게티",
+        "백종원 한판도시락", "사리곰탕 만둣국", "에그듬뿍 샌드위치", "치즈불닭 삼김밥",
+        "닭가슴살&감동란", "오모리 김치라면"
       ];
-      localStorage.setItem("lunch_wheel_items", JSON.stringify(State.wheelItems));
+      localStorage.setItem("cvs_wheel_items", JSON.stringify(State.wheelItems));
       renderEditMenuList();
       drawWheel();
-      showToast("기본 룰렛 메뉴로 복원되었습니다.");
+      showToast("기본 편의점 메뉴로 복원되었습니다.");
     });
 
     document.getElementById("saveWheelBtn").addEventListener("click", () => {
-      localStorage.setItem("lunch_wheel_items", JSON.stringify(State.wheelItems));
+      localStorage.setItem("cvs_wheel_items", JSON.stringify(State.wheelItems));
       drawWheel();
       editModal.classList.remove("open");
       showToast("룰렛 메뉴가 저장되었습니다! 🎯");
