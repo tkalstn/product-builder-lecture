@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | 나의 소개</title>
+
+<!-- 초기 로딩 시 테마 깜빡임(FOUC) 방지 인라인 스크립트 -->
+<script>
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+</script>
+
+<style>
+:root {
+    --bg-body: #e9e7e3;
+    --text-primary: #373633;
+    --text-secondary: #625e58;
+    
+    --header-bg: #34343a;
+    --logo-color: #c1b5a3;
+    --nav-color: #e5e1db;
+    --nav-hover: #c1b5a3;
+    
+    --hero-bg: #d5d0c8;
+    --hero-title: #34343a;
+    --hero-accent: #776b60;
+    --hero-desc: #625e58;
+    --profile-bg: #a59a89;
+    
+    --section-title: #74675b;
+    --box-bg: #f7f5f0;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    
+    --item-bg: #f7f5f0;
+    --item-title: #786a5d;
+    --item-text: #373633;
+    
+    --goal-bg: #c9c2b8;
+    --goal-text: #373633;
+    
+    --footer-bg: #34343a;
+    --footer-text: #e5e1db;
+    
+    --toggle-bg: #45454d;
+    --toggle-hover-bg: #55555f;
+    --toggle-border: #64646f;
+    --toggle-text: #f0ede6;
+}
+
+[data-theme="dark"] {
+    --bg-body: #161619;
+    --text-primary: #dedcd8;
+    --text-secondary: #aba8a1;
+    
+    --header-bg: #1e1e24;
+    --logo-color: #d8c8b4;
+    --nav-color: #cac5be;
+    --nav-hover: #ffffff;
+    
+    --hero-bg: #22222a;
+    --hero-title: #f2efe9;
+    --hero-accent: #c4b4a3;
+    --hero-desc: #aba8a1;
+    --profile-bg: #353440;
+    
+    --section-title: #cfc2b4;
+    --box-bg: #222229;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    
+    --item-bg: #222229;
+    --item-title: #dfd1c3;
+    --item-text: #dedcd8;
+    
+    --goal-bg: #2b2b35;
+    --goal-text: #f2efe9;
+    
+    --footer-bg: #141417;
+    --footer-text: #a09d96;
+    
+    --toggle-bg: #2a2a33;
+    --toggle-hover-bg: #373743;
+    --toggle-border: #4d4d5e;
+    --toggle-text: #ffd56b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--bg-body);
+    color: var(--text-primary);
+    line-height: 1.8;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header, .hero, .profile, .box, .item, .goal, footer, .theme-toggle {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--header-bg);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--logo-color);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--nav-color);
+    margin-left: 20px;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--nav-hover);
+}
+
+/* 다크/화이트 모드 토글 버튼 */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    border: 1px solid var(--toggle-border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.theme-toggle:hover {
+    background: var(--toggle-hover-bg);
+    transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+    transform: translateY(1px);
+}
+
+.theme-toggle .toggle-icon {
+    font-size: 14px;
+    display: inline-block;
+    line-height: 1;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: var(--hero-bg);
+}
+
+.profile {
+    width: 130px;
+    height: 130px;
+    margin: auto auto 25px;
+    border-radius: 50%;
+    background: var(--profile-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: var(--hero-title);
+}
+
+.hero h1 span {
+    color: var(--hero-accent);
+}
+
+.hero p {
+    color: var(--hero-desc);
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.title {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 30px;
+    color: var(--section-title);
+}
+
+.box {
+    background: var(--box-bg);
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+}
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.item {
+    background: var(--item-bg);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: 0.3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+}
+
+.item h3 {
+    color: var(--item-title);
+    margin-bottom: 8px;
+}
+
+.item p {
+    color: var(--item-text);
+}
+
+.emoji {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.goal {
+    background: var(--goal-bg);
+    border-radius: 12px;
+    padding: 40px 25px;
+    text-align: center;
+    color: var(--goal-text);
+}
+
+.goal h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width:680px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 5%;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MY PROFILE ♡</div>
+    <div class="nav-container">
+        <nav>
+            <a href="#about">소개</a>
+            <a href="#profile">프로필</a>
+            <a href="#hobby">취미</a>
+            <a href="#dream">목표</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="테마 전환" type="button">
+            <span class="toggle-icon">🌙</span>
+            <span class="toggle-text">다크모드</span>
+        </button>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="profile">🌿</div>
+    <h1>안녕하세요!<br>
+        저는 <span>사민수</span>입니다 
+    </h1>
+    <p>나의 일상과 관심사를 소개하는 작은 공간</p>
+</div>
+
+<section id="about">
+    <h2 class="title">ABOUT ME</h2>
+    <div class="box">
+        안녕하세요! 저는 23살 대학생입니다.<br><br>
+        현재 건양대학교 방사선학과에 재학 중이며,
+        미래의 꿈을 위해 열심히 공부하고 있습니다.<br><br>
+        평소에는 집에서 편안하게 쉬면서
+        나만의 시간을 보내는 것을 좋아합니다.<br>
+        소소한 일상 속에서 행복을 찾으며
+        하루하루를 보내고 있습니다.
+    </div>
+</section>
+
+<section id="profile">
+    <h2 class="title">MY PROFILE</h2>
+    <div class="info">
+        <div class="item">
+            <div class="emoji">🎂</div>
+            <h3>생년월일</h3>
+            <p>2004년 8월 26일</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">🎓</div>
+            <h3>학교</h3>
+            <p>건양대학교</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">🩻</div>
+            <h3>전공</h3>
+            <p>방사선학과</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">🌿</div>
+            <h3>나이</h3>
+            <p>23살</p>
+        </div>
+    </div>
+</section>
+
+<section id="hobby">
+    <h2 class="title">MY HOBBY</h2>
+    <div class="info">
+        <div class="item">
+            <div class="emoji">🏠</div>
+            <h3>집에서 쉬기</h3>
+            <p>집에서 편안하게 휴식하며
+            나만의 시간을 보내는 것을 좋아합니다.</p>
+        </div>
+
+        <div class="item">
+            <div class="emoji">☁️</div>
+            <h3>나만의 시간</h3>
+            <p>바쁜 일상에서 벗어나
+            여유롭고 조용한 시간을 즐깁니다.</p>
+        </div>
+    </div>
+</section>
+
+<section id="dream">
+    <div class="goal">
+        <h2>MY DREAM</h2>
+        <p>
+            방사선학과에서 열심히 공부하며
+            전공 지식과 실력을 쌓아가고 있습니다.<br><br>
+            앞으로도 꾸준히 노력하여
+            제가 원하는 꿈을 이루고,
+            행복한 일상을 만들어 가고 싶습니다!
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>Thank you for visiting my page ♡</p>
+    <p>© 2026 MY PROFILE</p>
+</footer>
+
+<script>
+    // 테마 토글 기능
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const toggleIcon = themeToggleBtn.querySelector('.toggle-icon');
+    const toggleText = themeToggleBtn.querySelector('.toggle-text');
+
+    function updateToggleButton(theme) {
+        if (theme === 'dark') {
+            toggleIcon.textContent = '☀️';
+            toggleText.textContent = '화이트모드';
+        } else {
+            toggleIcon.textContent = '🌙';
+            toggleText.textContent = '다크모드';
+        }
+    }
+
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        updateToggleButton(theme);
+    }
+
+    // 현재 초기 적용된 테마 상태로 버튼 UI 초기화
+    const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    updateToggleButton(initialTheme);
+
+    // 버튼 클릭 시 테마 전환
+    themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+    });
+
+    // 시스템 테마 변경 감지 (사용자가 수동으로 선택하지 않았을 때 자동 반영)
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem('theme')) {
+            setTheme(e.matches ? 'dark' : 'light');
+        }
+    });
+</script>
+
+</body>
+</html>
