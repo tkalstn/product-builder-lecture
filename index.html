@@ -1,421 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hartwig Chess — 3D Chess Set</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@500;600&display=swap');
-
-    :root {
-      --light: #ded5bf;
-      --dark: #625847;
-      --table: #3b3025;
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-
-    body {
-      color: #eee7d8;
-      font-family: "DM Sans", sans-serif;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(255,255,255,.12), transparent 19%),
-        linear-gradient(135deg, #29241d, #171512 55%, #2c251d);
-    }
-
-    body::before {
-      position: fixed;
-      inset: 0;
-      content: "";
-      pointer-events: none;
-      opacity: .12;
-      background: repeating-linear-gradient(45deg, transparent 0 3px, rgba(255,255,255,.08) 3px 4px);
-    }
-
-    button { font: inherit; }
-    .app { display: grid; width: 100%; height: 100%; place-items: center; perspective: 1200px; }
-
-    .topbar {
-      position: fixed;
-      z-index: 20;
-      top: 24px;
-      right: 28px;
-      left: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-    .brand-mark {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border: 1px solid rgba(238,231,216,.55);
-      border-radius: 50%;
-      font: 20px "Cormorant Garamond", serif;
-    }
-    .controls { display: flex; gap: 8px; }
-    .icon-btn {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border: 1px solid rgba(238,231,216,.18);
-      border-radius: 50%;
-      color: #eee7d8;
-      background: rgba(17,15,12,.48);
-      backdrop-filter: blur(8px);
-      font-size: 19px;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-    .icon-btn:hover { transform: translateY(-1px); border-color: rgba(238,231,216,.5); background: rgba(238,231,216,.12); }
-
-    .scene-wrap { display: grid; width: min(80vw,780px); height: min(75vh,690px); place-items: center; }
-    .scene {
-      position: relative;
-      width: min(66vh,590px,76vw);
-      aspect-ratio: 1;
-      transform: rotateX(58deg) rotateZ(-38deg);
-      transform-style: preserve-3d;
-      transition: transform .45s cubic-bezier(.2,.75,.25,1);
-      cursor: grab;
-      touch-action: none;
-    }
-    .scene.dragging { cursor: grabbing; transition: none; }
-    .table {
-      position: absolute;
-      inset: -7.2%;
-      transform: translateZ(-18px);
-      border: 16px solid #2d251c;
-      background: linear-gradient(145deg, #4b3d2e, var(--table));
-      box-shadow: 0 34px 55px rgba(0,0,0,.48), 0 12px 0 #1d1812,
-        inset 0 0 0 2px rgba(255,255,255,.12), inset 0 0 30px rgba(0,0,0,.38);
-      transform-style: preserve-3d;
-    }
-    .board {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template: repeat(8,1fr) / repeat(8,1fr);
-      border: 2px solid rgba(238,231,216,.28);
-      transform-style: preserve-3d;
-    }
-    .square {
-      position: relative;
-      display: grid;
-      min-width: 0;
-      min-height: 0;
-      padding: 0;
-      place-items: center;
-      border: 0;
-      background: var(--light);
-      box-shadow: inset 0 0 8px rgba(255,255,255,.12);
-      cursor: pointer;
-      transform-style: preserve-3d;
-    }
-    .square.dark { background: var(--dark); box-shadow: inset 0 0 12px rgba(0,0,0,.16); }
-    .square.selected { background: #bba45f !important; box-shadow: inset 0 0 0 5px rgba(255,232,158,.72); }
-    .square.possible::after {
-      position: absolute;
-      width: 19%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: rgba(48,87,62,.78);
-      box-shadow: 0 0 0 7px rgba(214,226,190,.18);
-      content: "";
-    }
-    .piece {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      width: 90%;
-      height: 90%;
-      place-items: center;
-      font: clamp(36px,5.4vw,66px)/1 "Times New Roman", "Noto Serif", serif;
-      pointer-events: none;
-      transform: rotateZ(38deg) rotateX(-58deg) translateZ(22px);
-      transform-style: preserve-3d;
-      filter: drop-shadow(6px 10px 5px rgba(0,0,0,.36));
-      transition: filter .2s ease;
-    }
-    .piece.white {
-      color: #f3ead5;
-      -webkit-text-stroke: 1.5px #807762;
-      text-shadow: 1px 1px #fff, 2px 2px #b4aa92, 3px 3px #8d846f, 0 5px 8px rgba(0,0,0,.28);
-    }
-    .piece.black {
-      color: #1c1b18;
-      -webkit-text-stroke: 1px #080807;
-      text-shadow: 1px 1px #55534c, 2px 2px #34332f, 3px 3px #141412, 0 7px 8px rgba(0,0,0,.48);
-    }
-    .square:hover .piece { filter: drop-shadow(8px 13px 7px rgba(0,0,0,.45)); }
-
-    .menu {
-      position: fixed;
-      z-index: 30;
-      top: 78px;
-      right: 28px;
-      width: 230px;
-      padding: 10px;
-      border: 1px solid rgba(238,231,216,.16);
-      border-radius: 16px;
-      background: rgba(24,21,17,.9);
-      box-shadow: 0 18px 40px rgba(0,0,0,.28);
-      backdrop-filter: blur(16px);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: .22s ease;
-    }
-    .menu.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    .menu-title { padding: 8px 10px 10px; font-size: 11px; letter-spacing: .16em; opacity: .65; text-transform: uppercase; }
-    .theme-option {
-      display: flex;
-      width: 100%;
-      height: 48px;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 9px;
-      border: 0;
-      border-radius: 10px;
-      color: #eee7d8;
-      background: transparent;
-      text-align: left;
-      cursor: pointer;
-    }
-    .theme-option:hover { background: rgba(255,255,255,.07); }
-    .swatches { display: grid; width: 34px; height: 34px; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; }
-    .status { position: fixed; bottom: 26px; left: 50%; min-width: 220px; color: rgba(238,231,216,.72); font-size: 12px; letter-spacing: .08em; text-align: center; text-transform: uppercase; transform: translateX(-50%); }
-
-    body.marble { --light: #ddd7cb; --dark: #797268; --table: #594d40; }
-    body.flat { --light: #cfcfc8; --dark: #6f7a72; --table: #29332f; }
-    body.wireframe { --light: #26312d; --dark: #26312d; --table: #26312d; }
-    body.wireframe .square, body.wireframe .table { border: 1px solid rgba(182,213,198,.42); }
-    body.wireframe .piece { color: transparent; -webkit-text-stroke: 1.5px #d7e7dc; }
-
-    @media (max-width: 600px) {
-      .topbar { top: 16px; right: 16px; left: 16px; }
-      .brand span { display: none; }
-      .scene-wrap { width: 96vw; height: 70vh; }
-      .scene { width: min(72vw,56vh); }
-      .status { bottom: 18px; }
-      .menu { top: 68px; right: 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="의정부 지역의 부대찌개, 칼국수, 막국수 등 맛집을 소개하는 로컬 맛집 가이드">
+<title>의정부 한입 | 의정부 맛집 가이드</title>
+<style>
+:root{--ink:#20251f;--muted:#737b72;--cream:#f7f5ef;--paper:#fff;--green:#355b45;--lime:#dce9b8;--line:#e9e7df;--orange:#e88950}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family: Pretendard,"Noto Sans KR",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{padding:22px 0;background:rgba(247,245,239,.94);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{display:flex;justify-content:space-between;align-items:center}.logo{font-size:22px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green)}.nav small{color:var(--muted)}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--green)}h1{font-size:clamp(38px,6vw,68px);line-height:1.12;letter-spacing:-3px;margin:15px 0}.hero p{font-size:17px;line-height:1.8;color:var(--muted);max-width:570px}
+.hero-art{min-height:260px;border-radius:28px;background:linear-gradient(145deg,#e8edda,#c9d9bc);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8;}.hero-art:before{width:260px;height:260px;right:-30px;top:-80px}.hero-art:after{width:180px;height:180px;left:-35px;bottom:-80px}
+.food{font-size:100px;z-index:1;filter:drop-shadow(0 14px 10px #52634a33)}.art-label{position:absolute;bottom:20px;right:22px;z-index:2;font-weight:800;color:var(--green)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0 26px}
+.search{flex:1;min-width:220px;padding:14px 17px;border:1px solid var(--line);border-radius:14px;background:white;font-size:15px;outline:none}
+.search:focus{border-color:var(--green)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;padding:11px 16px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--muted)}
+.filter.active,.filter:hover{background:var(--green);border-color:var(--green);color:white}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:36px 0 18px}.section-head h2{font-size:27px;letter-spacing:-1px;margin:0}.section-head p{color:var(--muted);margin:0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);box-shadow:0 14px 35px #283a2612}
+.thumb{height:155px;display:flex;align-items:center;justify-content:center;font-size:66px;position:relative;background:linear-gradient(135deg,#e7eadc,#f1dfca)}
+.thumb.t2{background:linear-gradient(135deg,#f4e5d8,#e9d5c4)}.thumb.t3{background:linear-gradient(135deg,#e1e9e9,#cbd9d2)}.thumb.t4{background:linear-gradient(135deg,#eee5d2,#d9dfc5)}
+.tag{position:absolute;top:14px;left:14px;background:#ffffffdf;padding:7px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.card-body{padding:19px;display:flex;flex-direction:column;flex:1}.card h3{margin:0 0 7px;font-size:20px;letter-spacing:-.6px}.desc{font-size:13px;line-height:1.65;color:var(--muted);min-height:43px;margin:0 0 14px}
+.meta{font-size:12px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);padding-top:12px}.meta b{color:var(--ink)}
+.actions{display:flex;gap:8px;margin-top:16px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:11px 13px;border-radius:11px;font-size:12px;font-weight:800;background:var(--green);color:white;flex:1}.btn.secondary{background:#f0f2eb;color:var(--green)}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted);background:white;border-radius:18px}
+.tip{margin:42px 0;background:#e8eddf;padding:25px 28px;border-radius:20px;display:flex;gap:18px;align-items:center}.tip strong{font-size:18px}.tip p{margin:5px 0 0;color:#647064;font-size:13px;line-height:1.6}
+footer{margin-top:55px;background:#263b2e;color:#eaf0e8;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#b8c7b8;line-height:1.7}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:48px 0 30px}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:7px}.food{font-size:78px}.hero p{font-size:15px}}
+</style>
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">♞</div><span>Hartwig Chess</span></div>
-      <nav class="controls" aria-label="Chess controls">
-        <button class="icon-btn" id="undo" type="button" title="되돌리기" aria-label="되돌리기">↶</button>
-        <button class="icon-btn" id="reset" type="button" title="처음부터" aria-label="처음부터">↻</button>
-        <button class="icon-btn" id="menuBtn" type="button" title="테마" aria-label="테마">≡</button>
-      </nav>
-    </header>
+<header><div class="wrap nav"><a class="logo" href="#">의정부 <span>한입.</span></a><small>LOCAL FOOD GUIDE · Uijeongbu</small></div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">TASTE THE CITY · 의정부 로컬 맛집</div><h1>오늘 뭐 먹지?<br>의정부에서 한입.</h1>
+ <p>부대찌개 골목의 든든한 한 끼부터 칼국수와 막국수까지. 의정부에서 식사 장소를 고를 때 참고할 수 있는 로컬 맛집 가이드입니다.</p></div>
+ <div class="hero-art"><div class="food">🍲</div><div class="art-label">의정부의 맛을 찾아서</div></div>
+</section>
+<section>
+ <div class="section-head"><h2>오늘의 맛집 리스트</h2><p id="count">총 15곳</p></div>
+ <div class="controls">
+  <input class="search" id="search" type="search" placeholder="식당 이름이나 메뉴 검색하기" aria-label="맛집 검색">
+  <div class="filters">
+   <button class="filter active" data-filter="전체">전체</button>
+  <button class="filter" data-filter="부대찌개">부대찌개</button>
+  <button class="filter" data-filter="면요리">면요리</button>
+  <button class="filter" data-filter="한식">한식</button>
+  <button class="filter" data-filter="고기구이">고기·구이</button>
+  <button class="filter" data-filter="일식">일식·초밥</button>
+  <button class="filter" data-filter="중식">중식</button>
+  <button class="filter" data-filter="돈까스">돈까스</button>
+  <button class="filter" data-filter="양식">양식</button>
+  <button class="filter" data-filter="분식">분식</button>
+  </div>
+ </div>
+ <div class="grid" id="grid">
+  <article class="card" data-category="부대찌개" data-search="보영식당 본점 부대찌개 김치 의정부동">
+   <div class="thumb"><span class="tag">의정부 대표 메뉴</span>🍲</div><div class="card-body"><h3>보영식당 본점</h3><p class="desc">부대찌개 한 가지에 집중하는 의정부 부대찌개 골목의 식당.</p><div class="meta"><b>대표 메뉴</b> 부대찌개<br><b>주소</b> 의정부시 의정부1동 214-1<br><b>전화</b> 031-842-1129</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=보영식당+본점+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=보영식당+본점+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="부대찌개" data-search="형네식당 부대찌개 햄 사리 호국로">
+   <div class="thumb t2"><span class="tag">부대찌개 골목</span>🥘</div><div class="card-body"><h3>형네식당</h3><p class="desc">노포 분위기에서 칼칼한 국물과 다양한 사리를 즐기기 좋은 곳.</p><div class="meta"><b>대표 메뉴</b> 부대찌개<br><b>주소</b> 의정부시 호국로1309번길 9<br><b>전화</b> 031-846-4833</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=형네식당+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=형네식당+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="부대찌개" data-search="홍이부대찌개 경원식당 부대찌개">
+   <div class="thumb t3"><span class="tag">푸짐한 한 끼</span>🍛</div><div class="card-body"><h3>홍이부대찌개(경원식당)</h3><p class="desc">부대찌개 거리에서 푸짐한 부대찌개를 찾을 때 살펴볼 만한 곳.</p><div class="meta"><b>대표 메뉴</b> 부대찌개<br><b>주소</b> 의정부시 호국로1309번길 12<br><b>전화</b> 0507-1420-5464</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=홍이부대찌개+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=홍이부대찌개+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="면요리" data-search="무해정 칼국수 생면 육개장 가능동">
+   <div class="thumb t4"><span class="tag">면요리</span>🍜</div><div class="card-body"><h3>무해정</h3><p class="desc">직접 뽑는 생면과 얼큰한 육개장칼국수로 알려진 국수 전문점.</p><div class="meta"><b>대표 메뉴</b> 칼국수·육개장칼국수<br><b>주소</b> 의정부시 가능로135번길 43<br><b>전화</b> 031-841-3697</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=무해정+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=무해정+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="면요리" data-search="평양초계탕막국수 초계탕 막국수 의정부동">
+   <div class="thumb t2"><span class="tag">시원한 메뉴</span>🥢</div><div class="card-body"><h3>평양초계탕막국수</h3><p class="desc">초계탕과 막국수 중심으로 식사할 수 있는 의정부동 한식당.</p><div class="meta"><b>대표 메뉴</b> 초계탕·막국수<br><b>주소</b> 의정부시 의정부2동 481-11<br><b>전화</b> 031-874-6526</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=평양초계탕막국수+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=평양초계탕막국수+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="한식" data-search="제주은희네해장국 의정부고산점 해장국 내장탕 고산동">
+   <div class="thumb t3"><span class="tag">든든한 국밥</span>🍲</div><div class="card-body"><h3>제주은희네해장국 의정부고산점</h3><p class="desc">해장국과 내장탕으로 든든하게 식사하고 싶을 때 참고할 곳.</p><div class="meta"><b>대표 메뉴</b> 소고기해장국·내장탕<br><b>주소</b> 의정부시 산꽃길 11<br><b>전화</b> 031-856-3833</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=제주은희네해장국+의정부고산점">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=제주은희네해장국+의정부고산점">정보 검색</a></div></div>
+  </article>
 
-    <aside class="menu" id="menu" aria-label="테마 선택">
-      <div class="menu-title">Choose theme</div>
-      <button class="theme-option" type="button" data-theme="classic"><span class="swatches"><i style="background:#ded5bf"></i><i style="background:#625847"></i></span>Classic</button>
-      <button class="theme-option" type="button" data-theme="marble"><span class="swatches"><i style="background:#ddd7cb"></i><i style="background:#797268"></i></span>Marble</button>
-      <button class="theme-option" type="button" data-theme="flat"><span class="swatches"><i style="background:#cfcfc8"></i><i style="background:#6f7a72"></i></span>Flat</button>
-      <button class="theme-option" type="button" data-theme="wireframe"><span class="swatches"><i style="background:#26312d"></i><i style="background:#b6d5c6"></i></span>Wireframe</button>
-    </aside>
+  <article class="card" data-category="고기구이" data-search="만포갈비 의정부본점 돼지갈비 LA갈비 소갈비 갈비탕 냉면">
+   <div class="thumb"><span class="tag">고기·구이</span>🥩</div><div class="card-body"><h3>만포갈비 의정부본점</h3><p class="desc">숯불갈비와 갈비탕, 냉면까지 고기 식사를 즐기기 좋은 곳.</p><div class="meta"><b>대표 메뉴</b> 돼지갈비·LA갈비·갈비탕<br><b>주소</b> 의정부시 범골로145번길 11<br><b>전화</b> 031-852-6000</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=만포갈비+의정부본점">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=만포갈비+의정부본점">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="일식" data-search="의정부 긴자 일식 코스 사시미 초밥 가족모임">
+   <div class="thumb t3"><span class="tag">일식·코스</span>🍣</div><div class="card-body"><h3>의정부 긴자</h3><p class="desc">사시미와 초밥 등을 코스로 즐길 수 있어 가족 모임이나 기념일에 어울리는 일식당.</p><div class="meta"><b>대표 메뉴</b> 사시미·초밥 코스<br><b>주소</b> 의정부시 시민로 40<br><b>전화</b> 031-878-9224</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=의정부+긴자">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=의정부+긴자">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="한식" data-search="국밥 참 맛있는 집 의정부고산점 돼지국밥 순대국밥 내장국밥 뼈해장국">
+   <div class="thumb t4"><span class="tag">국밥·탕</span>🍚</div><div class="card-body"><h3>국밥 참 맛있는 집 의정부고산점</h3><p class="desc">돼지국밥과 순대국밥, 뼈해장국 등 든든한 국물 메뉴를 고를 수 있는 곳.</p><div class="meta"><b>대표 메뉴</b> 돼지국밥·순대국밥·뼈해장국<br><b>주소</b> 의정부시 문화로 6 A동 1층<br><b>전화</b> 방문 전 매장 정보 확인</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=국밥참맛있는집+의정부고산점">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=국밥참맛있는집+의정부고산점">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="일식" data-search="신쉐프 요리의 신 초밥 회덮밥 우동 소바 돈가스">
+   <div class="thumb t2"><span class="tag">초밥·덮밥</span>🍱</div><div class="card-body"><h3>신쉐프 요리의 신</h3><p class="desc">초밥부터 회덮밥, 우동과 돈가스까지 여러 메뉴를 한곳에서 선택하기 좋은 식당.</p><div class="meta"><b>대표 메뉴</b> 모둠초밥·회덮밥·우동<br><b>주소</b> 의정부시 태평로 67<br><b>전화</b> 0507-1311-0339</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=신쉐프+요리의+신+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=신쉐프+요리의+신+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="돈까스" data-search="돈블리 본점 돈까스 짜장 짬뽕 중식 녹양동">
+   <div class="thumb t3"><span class="tag">돈까스·중식</span>🍛</div><div class="card-body"><h3>돈블리 본점</h3><p class="desc">돈까스와 짜장·짬뽕을 함께 판매해 일행끼리 메뉴 취향이 다를 때 좋은 선택지.</p><div class="meta"><b>대표 메뉴</b> 수제돈까스·짜장·짬뽕<br><b>주소</b> 의정부시 체육로135번길 4<br><b>전화</b> 031-875-2010</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=돈블리+본점+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=돈블리+본점+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="일식" data-search="스시생각 초밥 롤 가능동 가능역">
+   <div class="thumb"><span class="tag">초밥·롤</span>🍣</div><div class="card-body"><h3>스시생각</h3><p class="desc">초밥과 롤을 중심으로 점심 식사나 포장 메뉴를 찾을 때 살펴볼 만한 곳.</p><div class="meta"><b>대표 메뉴</b> 모둠초밥·초밥 세트<br><b>주소</b> 의정부시 신흥로 369<br><b>전화</b> 010-9722-7501</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=스시생각+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=스시생각+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="중식" data-search="흥선해물짬뽕수제돈가스 짬뽕 짜장 탕수육 돈가스">
+   <div class="thumb t2"><span class="tag">중식</span>🥡</div><div class="card-body"><h3>흥선해물짬뽕수제돈가스</h3><p class="desc">해물짬뽕과 짜장, 탕수육에 수제돈가스까지 메뉴 선택 폭이 있는 식당.</p><div class="meta"><b>대표 메뉴</b> 해물짬뽕·짜장·수제돈가스<br><b>주소</b> 의정부시 호국로 1195-1<br><b>전화</b> 031-877-6788</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=흥선해물짬뽕수제돈가스+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=흥선해물짬뽕수제돈가스+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="돈까스" data-search="날라리식당 돈까스 카레우동 바지락우동 파스타">
+   <div class="thumb t4"><span class="tag">돈까스·우동</span>🍽️</div><div class="card-body"><h3>날라리식당</h3><p class="desc">돈까스와 카레우동, 바지락우동 등 경양식과 면 메뉴를 함께 즐길 수 있는 곳.</p><div class="meta"><b>대표 메뉴</b> 돈까스·카레우동·바지락우동<br><b>주소</b> 의정부시 시민로19번길 30-5<br><b>전화</b> 매장 정보 확인</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=날라리식당+의정부">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=날라리식당+의정부">정보 검색</a></div></div>
+  </article>
+  <article class="card" data-category="양식" data-search="핏제리아루카 의정부점 피자 나폴리피자 마르게리타">
+   <div class="thumb t3"><span class="tag">피자·양식</span>🍕</div><div class="card-body"><h3>핏제리아루카 의정부점</h3><p class="desc">화덕 나폴리 피자를 즐기고 싶을 때 고려할 수 있는 민락동 피자 전문점.</p><div class="meta"><b>대표 메뉴</b> 마르게리타 피자·고르곤졸라 피자<br><b>주소</b> 의정부시 민락동 일대<br><b>전화</b> 방문 전 매장 정보 확인</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=핏제리아루카+의정부점">지도 보기 ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?query=핏제리아루카+의정부점">정보 검색</a></div></div>
+  </article>
 
-    <div class="scene-wrap">
-      <div class="scene" id="scene">
-        <div class="table"></div>
-        <div class="board" id="board" aria-label="체스판"></div>
-      </div>
-    </div>
-    <div class="status" id="status" aria-live="polite">White to move</div>
-  </main>
-
-  <script>
-    const boardEl = document.getElementById("board");
-    const scene = document.getElementById("scene");
-    const statusEl = document.getElementById("status");
-    const menu = document.getElementById("menu");
-    const symbols = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟", K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙" };
-    const initial = [
-      ..."rnbqkbnr", ..."pppppppp", ..."        ", ..."        ",
-      ..."        ", ..."        ", ..."PPPPPPPP", ..."RNBQKBNR"
-    ];
-    let position = [...initial];
-    let history = [];
-    let selected = null;
-    let turn = "w";
-
-    function pieceColor(piece) {
-      if (!piece) return null;
-      return piece === piece.toUpperCase() ? "w" : "b";
-    }
-
-    function render() {
-      boardEl.replaceChildren();
-      position.forEach((piece, index) => {
-        const row = Math.floor(index / 8);
-        const col = index % 8;
-        const square = document.createElement("button");
-        square.type = "button";
-        square.className = `square ${(row + col) % 2 ? "dark" : ""}`;
-        square.dataset.index = index;
-        square.setAttribute("aria-label", `${String.fromCharCode(97 + col)}${8 - row}${piece ? ` ${pieceColor(piece) === "w" ? "white" : "black"} piece` : ""}`);
-        if (piece) {
-          const glyph = document.createElement("span");
-          glyph.className = `piece ${pieceColor(piece) === "w" ? "white" : "black"}`;
-          glyph.textContent = symbols[piece];
-          square.append(glyph);
-        }
-        square.addEventListener("click", () => handleSquare(index));
-        boardEl.append(square);
-      });
-      statusEl.textContent = `${turn === "w" ? "White" : "Black"} to move`;
-    }
-
-    function handleSquare(index) {
-      const piece = position[index];
-      if (selected === null) {
-        if (piece && pieceColor(piece) === turn) selectPiece(index);
-        return;
-      }
-      if (index === selected) {
-        selected = null;
-        render();
-        return;
-      }
-      if (piece && pieceColor(piece) === turn) {
-        selectPiece(index);
-        return;
-      }
-      if (getMoves(selected).includes(index)) {
-        history.push({ position: [...position], turn });
-        position[index] = position[selected];
-        position[selected] = "";
-        selected = null;
-        turn = turn === "w" ? "b" : "w";
-        render();
-      }
-    }
-
-    function selectPiece(index) {
-      selected = index;
-      render();
-      boardEl.children[index].classList.add("selected");
-      getMoves(index).forEach(move => boardEl.children[move].classList.add("possible"));
-    }
-
-    function getMoves(from) {
-      const piece = position[from];
-      if (!piece) return [];
-      const type = piece.toLowerCase();
-      const color = pieceColor(piece);
-      const row = Math.floor(from / 8);
-      const col = from % 8;
-      const moves = [];
-      const add = (r, c) => {
-        if (r < 0 || r > 7 || c < 0 || c > 7) return false;
-        const target = r * 8 + c;
-        if (!position[target]) moves.push(target);
-        else if (pieceColor(position[target]) !== color) moves.push(target);
-        return !position[target];
-      };
-
-      if (type === "p") {
-        const direction = color === "w" ? -1 : 1;
-        const startRow = color === "w" ? 6 : 1;
-        if (row + direction >= 0 && row + direction < 8 && !position[(row + direction) * 8 + col]) {
-          moves.push((row + direction) * 8 + col);
-          if (row === startRow && !position[(row + direction * 2) * 8 + col]) moves.push((row + direction * 2) * 8 + col);
-        }
-        for (const dc of [-1, 1]) {
-          const r = row + direction, c = col + dc;
-          if (r >= 0 && r < 8 && c >= 0 && c < 8) {
-            const target = r * 8 + c;
-            if (position[target] && pieceColor(position[target]) !== color) moves.push(target);
-          }
-        }
-      }
-      if (type === "n") {
-        for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) add(row + dr, col + dc);
-      }
-      if (type === "b" || type === "r" || type === "q") {
-        const directions = [];
-        if (type === "b" || type === "q") directions.push([-1,-1],[-1,1],[1,-1],[1,1]);
-        if (type === "r" || type === "q") directions.push([-1,0],[1,0],[0,-1],[0,1]);
-        for (const [dr, dc] of directions) {
-          let r = row + dr, c = col + dc;
-          while (r >= 0 && r < 8 && c >= 0 && c < 8) {
-            if (!add(r, c)) break;
-            r += dr;
-            c += dc;
-          }
-        }
-      }
-      if (type === "k") {
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) if (dr || dc) add(row + dr, col + dc);
-        }
-      }
-      return moves;
-    }
-
-    document.getElementById("undo").addEventListener("click", () => {
-      const previous = history.pop();
-      if (!previous) return;
-      position = previous.position;
-      turn = previous.turn;
-      selected = null;
-      render();
-    });
-    document.getElementById("reset").addEventListener("click", () => {
-      position = [...initial];
-      history = [];
-      selected = null;
-      turn = "w";
-      render();
-    });
-    document.getElementById("menuBtn").addEventListener("click", () => menu.classList.toggle("open"));
-    document.querySelectorAll(".theme-option").forEach(option => {
-      option.addEventListener("click", () => {
-        document.body.className = option.dataset.theme === "classic" ? "" : option.dataset.theme;
-        menu.classList.remove("open");
-      });
-    });
-
-    let rotationX = 58, rotationZ = -38, dragging = false, lastX = 0, lastY = 0;
-    scene.addEventListener("pointerdown", event => {
-      if (event.target.closest(".square")) return;
-      dragging = true;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      scene.classList.add("dragging");
-      scene.setPointerCapture(event.pointerId);
-    });
-    scene.addEventListener("pointermove", event => {
-      if (!dragging) return;
-      rotationZ += (event.clientX - lastX) * .18;
-      rotationX = Math.max(38, Math.min(72, rotationX - (event.clientY - lastY) * .12));
-      lastX = event.clientX;
-      lastY = event.clientY;
-      scene.style.transform = `rotateX(${rotationX}deg) rotateZ(${rotationZ}deg)`;
-    });
-    scene.addEventListener("pointerup", () => {
-      dragging = false;
-      scene.classList.remove("dragging");
-    });
-    scene.addEventListener("pointercancel", () => {
-      dragging = false;
-      scene.classList.remove("dragging");
-    });
-
-    render();
-  </script>
+ </div>
+</section>
+<div class="tip"><div style="font-size:34px">💡</div><div><strong>방문 전 확인해 주세요</strong><p>영업시간과 휴무일, 메뉴 및 가격은 변경될 수 있습니다. 방문 전 지도 링크나 매장 전화로 최신 정보를 확인하는 것을 추천합니다.</p></div></div>
+</main>
+<footer><div class="wrap foot"><div><b>의정부 한입.</b><br><small>의정부의 다양한 식당과 메뉴를 소개하는 로컬 맛집 페이지</small></div><small>본 페이지는 맛집 탐색을 위한 예시 웹사이트입니다.<br>식당 정보는 공개된 검색 자료를 참고해 정리했으며, 영업 정보는 방문 전 확인해 주세요.</small></div></footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.filter')], count=document.getElementById('count');let active='전체';
+function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const okCat=active==='전체'||card.dataset.category===active;const okText=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);const visible=okCat&&okText;card.style.display=visible?'flex':'none';if(visible)shown++;});count.textContent=`검색 결과 ${shown}곳`;let empty=document.querySelector('.empty');if(!shown){if(!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='검색 결과가 없습니다. 다른 메뉴나 식당 이름을 입력해 보세요.';document.getElementById('grid').appendChild(empty);}}else if(empty)empty.remove();}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));update();}));search.addEventListener('input',update);
+</script>
 </body>
 </html>
