@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHESS MASTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;
+}
+.container{width:100%;max-width:950px}
+header{text-align:center;margin-bottom:25px}
+header h1{letter-spacing:5px;font-size:32px;margin:0}
+header p{color:#98a6bd}
+.game{
+ display:grid;grid-template-columns:minmax(0,600px) minmax(220px,1fr);
+ gap:25px;align-items:start;
+}
+.board{
+ display:grid;grid-template-columns:repeat(8,1fr);
+ width:100%;aspect-ratio:1;
+ border:5px solid #273348;border-radius:8px;overflow:hidden;
+}
+.square{
+ aspect-ratio:1;display:flex;align-items:center;
+ justify-content:center;position:relative;cursor:pointer;
+ user-select:none;font-size:clamp(25px,5.5vw,57px);
+}
+.light{background:#e9dfc8;color:#fff}
+.dark{background:#77936f;color:#fff}
+.square.selected{background:#e6c34c!important}
+.square.move::after{
+ content:"";width:25%;height:25%;border-radius:50%;
+ background:#293d35;opacity:.65;position:absolute;
+}
+.square.capture{outline:5px solid #c75b55;outline-offset:-5px}
+.white-piece{
+ color:#fff;text-shadow:1px 2px 2px #333,0 0 3px #333;
+}
+.black-piece{color:#171d29;text-shadow:0 1px 2px #fff}
+.panel{
+ background:#1c2637;border:1px solid #303d53;
+ border-radius:12px;padding:20px;
+}
+.status{
+ padding:14px;background:#111a28;border-radius:8px;
+ text-align:center;margin-bottom:15px;font-weight:bold;
+}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,select{
+ padding:12px;border:0;border-radius:7px;
+ background:#34465f;color:white;cursor:pointer;font-size:14px;
+}
+button:hover{background:#506789}
+button.primary{background:#d5a83d;color:#151515;font-weight:bold}
+.difficulty-box{
+ margin-bottom:15px;padding:12px;background:#111a28;
+ border:1px solid #2a374d;border-radius:8px;transition:opacity .2s;
+}
+.difficulty-box.disabled{opacity:.45;pointer-events:none}
+.difficulty-buttons{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;
+}
+.diff-btn{padding:9px 6px;font-size:13px;background:#29384e}
+.diff-btn:hover{background:#3d5270}
+.diff-btn.active{background:#d5a83d;color:#151515;font-weight:bold}
+.difficulty-desc{color:#98a6bd;font-size:12px;margin-top:8px;line-height:1.4}
+.moves{
+ height:240px;overflow:auto;background:#111a28;
+ padding:12px;border-radius:8px;margin-top:10px;
+}
+.move-row{display:grid;grid-template-columns:35px 1fr 1fr;padding:7px}
+.move-row:nth-child(even){background:#202c3e}
+.move-number{color:#94a4ba}
+.info{color:#aab7ca;font-size:13px;line-height:1.7;margin-top:20px}
+select{width:100%;margin:10px 0 12px}
+@media(max-width:700px){
+ body{padding:10px;align-items:flex-start}
+ .game{grid-template-columns:1fr;gap:15px}
+ header{margin:15px 0}
+ .panel{padding:15px}
+ .moves{height:160px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>♔ CHESS MASTER ♚</h1>
+<p>CLASSIC CHESS EXPERIENCE</p>
+</header>
+
+<div class="game">
+<div>
+<div class="status" id="status">백의 차례</div>
+<div class="board" id="board"></div>
+</div>
+
+<div class="panel">
+<h2>GAME CONTROL</h2>
+<label for="mode">게임 모드</label>
+<select id="mode">
+<option value="two">2인 플레이</option>
+<option value="ai">컴퓨터 대전 (AI)</option>
+</select>
+<div class="difficulty-box disabled" id="difficultyBox">
+<label>AI 난이도</label>
+<div class="difficulty-buttons" id="difficultyButtons">
+<button type="button" class="diff-btn" data-level="easy">쉬움</button>
+<button type="button" class="diff-btn active" data-level="medium">보통</button>
+<button type="button" class="diff-btn" data-level="hard">어려움</button>
+</div>
+<div class="difficulty-desc" id="difficultyDesc">2인 플레이 모드입니다. 컴퓨터 대전을 선택하면 난이도를 고를 수 있습니다.</div>
+</div>
+<div class="buttons">
+<button class="primary" onclick="undo()">↶ 무르기</button>
+<button onclick="restart()">⟳ 재시작</button>
+</div>
+
+<h3>MOVE HISTORY</h3>
+<div class="moves" id="moves">
+아직 진행된 수가 없습니다.
+</div>
+<div class="info">
+• 기물을 선택하고 이동할 칸을 클릭하세요.<br>
+• 초록색 점은 이동 가능한 칸입니다.<br>
+• 빨간색 테두리는 잡을 수 있는 기물입니다.<br>
+• 체크메이트가 되면 게임이 종료됩니다.
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const initial=[
+"rnbqkbnr",
+"pppppppp",
+"........",
+"........",
+"........",
+"........",
+"PPPPPPPP",
+"RNBQKBNR"
+];
+
+const symbols={
+K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",
+k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"
+};
+
+let board,turn,selected,history,rights,enPassant,finished;
+let records=[];
+let aiDifficulty="medium";
+let aiTimer=null;
+let aiThinking=false;
+
+function snapshot(){
+ return JSON.stringify({
+ board,turn,rights,enPassant,records,finished
+ });
+}
+
+function save(){
+ history.push(snapshot());
+}
+
+function color(p){
+ if(!p||p===".")return null;
+ return p===p.toUpperCase()?"w":"b";
+}
+function inside(r,c){return r>=0&&r<8&&c>=0&&c<8}
+function enemy(p){return color(p)!==turn&&color(p)!==null}
+
+function attacked(r,c,by){
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const p=board[y][x];
+  if(color(p)!==by)continue;
+  const t=p.toLowerCase(),dr=r-y,dc=c-x;
+  if(t==="p"){
+   const d=by==="w"?-1:1;
+   if(dr===d&&Math.abs(dc)===1)return true;
+  }
+  if(t==="n"&&Math.abs(dr)*Math.abs(dc)===2)return true;
+  if(t==="k"&&Math.max(Math.abs(dr),Math.abs(dc))===1)return true;
+  if(t==="r"&&(dr===0||dc===0)&&lineClear(y,x,r,c))return true;
+  if(t==="b"&&Math.abs(dr)===Math.abs(dc)&&lineClear(y,x,r,c))return true;
+  if(t==="q"&&(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))&&lineClear(y,x,r,c))return true;
+ }
+ return false;
+}
+
+function lineClear(y,x,r,c){
+ let dy=Math.sign(r-y),dx=Math.sign(c-x);
+ y+=dy;x+=dx;
+ while(y!==r||x!==c){
+  if(board[y][x]!==".")return false;
+  y+=dy;x+=dx;
+ }
+ return true;
+}
+
+function inCheck(side){
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  if(board[r][c]===(side==="w"?"K":"k"))
+   return attacked(r,c,side==="w"?"b":"w");
+ }
+ return true;
+}
+
+function pseudo(r,c){
+ const p=board[r][c],side=color(p),t=p.toLowerCase();
+ if(!p||p==="."||side!==turn)return [];
+ let out=[];
+ const add=(y,x,ep=false)=>{
+  if(!inside(y,x))return;
+  if(color(board[y][x])===side)return;
+  if(board[y][x].toLowerCase()==="k")return;
+  out.push({r:y,c:x,ep});
+ };
+ if(t==="p"){
+  const d=side==="w"?-1:1,start=side==="w"?6:1;
+  if(inside(r+d,c)&&board[r+d][c]==="."){
+   add(r+d,c);
+   if(r===start&&board[r+2*d][c]===".")add(r+2*d,c);
+  }
+  for(const dx of [-1,1]){
+   const y=r+d,x=c+dx;
+   if(!inside(y,x))continue;
+   if(color(board[y][x])=== (side==="w"?"b":"w"))add(y,x);
+   else if(enPassant&&enPassant.r===y&&enPassant.c===x)add(y,x,true);
+  }
+ }
+ if(t==="n"){
+  for(const [dy,dx] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(r+dy,c+dx);
+ }
+ if(["b","r","q","k"].includes(t)){
+  let directions=[];
+  if(t==="b"||t==="q")directions.push([-1,-1],[-1,1],[1,-1],[1,1]);
+  if(t==="r"||t==="q")directions.push([-1,0],[1,0],[0,-1],[0,1]);
+  if(t==="k")directions=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  for(const [dy,dx] of directions){
+   let y=r+dy,x=c+dx;
+   while(inside(y,x)){
+    if(color(board[y][x])===side)break;
+    if(board[y][x]!=="."){
+     if(board[y][x].toLowerCase()!=="k")add(y,x);
+     break;
+    }
+    add(y,x);
+    if(t==="k")break;
+    y+=dy;x+=dx;
+   }
+  }
+ }
+ if(t==="k"&&!inCheck(side)){
+  if(side==="w"&&r===7&&c===4){
+   if(rights.K&&board[7][5]==="."&&board[7][6]==="."&&board[7][7]==="R"&&!attacked(7,5,"b")&&!attacked(7,6,"b"))out.push({r:7,c:6,castle:"K"});
+   if(rights.Q&&board[7][3]==="."&&board[7][2]==="."&&board[7][1]==="."&&board[7][0]==="R"&&!attacked(7,3,"b")&&!attacked(7,2,"b"))out.push({r:7,c:2,castle:"Q"});
+  }
+  if(side==="b"&&r===0&&c===4){
+   if(rights.k&&board[0][5]==="."&&board[0][6]==="."&&board[0][7]==="r"&&!attacked(0,5,"w")&&!attacked(0,6,"w"))out.push({r:0,c:6,castle:"k"});
+   if(rights.q&&board[0][3]==="."&&board[0][2]==="."&&board[0][1]==="."&&board[0][0]==="r"&&!attacked(0,3,"w")&&!attacked(0,2,"w"))out.push({r:0,c:2,castle:"q"});
+  }
+ }
+ return out;
+}
+
+function applyMove(from,to,promotion="q"){
+ const {r,c}=from,{r:y,c:x}=to;
+ const p=board[r][c],side=color(p),captured=board[y][x];
+ const oldEp=enPassant;
+ enPassant=null;
+ if(p.toLowerCase()==="p"&&oldEp&&y===oldEp.r&&x===oldEp.c&&c!==x)
+  board[side==="w"?y+1:y-1][x]=".";
+ if(p.toLowerCase()==="p"&&Math.abs(y-r)===2)
+  enPassant={r:(y+r)/2,c:x};
+ board[r][c]=".";
+ board[y][x]=p;
+ if(p.toLowerCase()==="p"&&(y===0||y===7))
+  board[y][x]=side==="w"?promotion.toUpperCase():promotion;
+ if(p.toLowerCase()==="k"){
+  if(side==="w"){rights.K=false;rights.Q=false}
+  else{rights.k=false;rights.q=false}
+  if(Math.abs(x-c)===2){
+   if(x===6){board[y][5]=board[y][7];board[y][7]="."}
+   else{board[y][3]=board[y][0];board[y][0]="."}
+  }
+ }
+ if(p.toLowerCase()==="r"){
+  if(r===7&&c===0)rights.Q=false;
+  if(r===7&&c===7)rights.K=false;
+  if(r===0&&c===0)rights.q=false;
+  if(r===0&&c===7)rights.k=false;
+ }
+ if(captured.toLowerCase()==="r"){
+  if(y===7&&x===0)rights.Q=false;
+  if(y===7&&x===7)rights.K=false;
+  if(y===0&&x===0)rights.q=false;
+  if(y===0&&x===7)rights.k=false;
+ }
+ records.push({
+  white:side==="w"?notation(p,r,c,y,x,captured):null,
+  black:side==="b"?notation(p,r,c,y,x,captured):null
+ });
+ turn=side==="w"?"b":"w";
+}
+
+function notation(p,r,c,y,x,captured){
+ return (p.toLowerCase()==="p"?"":p.toUpperCase())+
+ (captured!=="."?String.fromCharCode(97+c)+"x":"")+
+ String.fromCharCode(97+x)+(8-y);
+}
+
+function captureSimState(){
+ return {
+  board:board.map(r=>r.slice()),
+  turn,
+  rights:{...rights},
+  enPassant:enPassant?{...enPassant}:null
+ };
+}
+
+function restoreSimState(s){
+ board=s.board;
+ turn=s.turn;
+ rights=s.rights;
+ enPassant=s.enPassant;
+}
+
+function applySimMove(from,to,promotion="q"){
+ const {r,c}=from,{r:y,c:x}=to;
+ const p=board[r][c],side=color(p),captured=board[y][x];
+ const oldEp=enPassant;
+ enPassant=null;
+ if(p.toLowerCase()==="p"&&oldEp&&y===oldEp.r&&x===oldEp.c&&c!==x)
+  board[side==="w"?y+1:y-1][x]=".";
+ if(p.toLowerCase()==="p"&&Math.abs(y-r)===2)
+  enPassant={r:(y+r)/2,c:x};
+ board[r][c]=".";
+ board[y][x]=p;
+ if(p.toLowerCase()==="p"&&(y===0||y===7))
+  board[y][x]=side==="w"?promotion.toUpperCase():promotion;
+ if(p.toLowerCase()==="k"){
+  if(side==="w"){rights.K=false;rights.Q=false}
+  else{rights.k=false;rights.q=false}
+  if(Math.abs(x-c)===2){
+   if(x===6){board[y][5]=board[y][7];board[y][7]="."}
+   else{board[y][3]=board[y][0];board[y][0]="."}
+  }
+ }
+ if(p.toLowerCase()==="r"){
+  if(r===7&&c===0)rights.Q=false;
+  if(r===7&&c===7)rights.K=false;
+  if(r===0&&c===0)rights.q=false;
+  if(r===0&&c===7)rights.k=false;
+ }
+ if(captured.toLowerCase()==="r"){
+  if(y===7&&x===0)rights.Q=false;
+  if(y===7&&x===7)rights.K=false;
+  if(y===0&&x===0)rights.q=false;
+  if(y===0&&x===7)rights.k=false;
+ }
+ turn=side==="w"?"b":"w";
+}
+
+function legalMoves(r,c){
+ return pseudo(r,c).filter(m=>{
+  const old=captureSimState();
+  const from=board[r][c];
+  if(m.ep)board[r][m.c]=".";
+  board[r][c]=".";
+  board[m.r][m.c]=from;
+  if(m.castle){
+   if(m.c===6){board[m.r][5]=board[m.r][7];board[m.r][7]="."}
+   else{board[m.r][3]=board[m.r][0];board[m.r][0]="."}
+  }
+  const safe=!inCheck(turn);
+  restoreSimState(old);
+  return safe;
+ });
+}
+
+function isAiMode(){
+ return document.getElementById("mode").value==="ai";
+}
+
+function move(r,c){
+ if(finished||aiThinking||(isAiMode()&&turn==="b"))return;
+ if(selected){
+  const choices=legalMoves(selected.r,selected.c);
+  const target=choices.find(m=>m.r===r&&m.c===c);
+  if(target){
+   save();
+   applyMove(selected,target);
+   selected=null;
+   render();
+   maybeTriggerAi();
+   return;
+  }
+ }
+ if(color(board[r][c])===turn){
+  selected={r,c};
+ }else selected=null;
+ render();
+}
+
+function render(){
+ const el=document.getElementById("board");
+ el.innerHTML="";
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const sq=document.createElement("div");
+  sq.className="square "+((r+c)%2?"dark":"light");
+  if(selected&&selected.r===r&&selected.c===c)sq.classList.add("selected");
+  if(selected){
+   const moves=legalMoves(selected.r,selected.c);
+   const m=moves.find(x=>x.r===r&&x.c===c);
+   if(m)sq.classList.add(board[r][c]!=="."?"capture":"move");
+  }
+  const p=board[r][c];
+  if(p!=="."){
+   const span=document.createElement("span");
+   span.textContent=symbols[p];
+   span.className=color(p)==="w"?"white-piece":"black-piece";
+   sq.appendChild(span);
+  }
+  sq.onclick=()=>move(r,c);
+  el.appendChild(sq);
+ }
+ updateStatus();
+ updateHistory();
+}
+
+const DIFFICULTY_INFO={
+ easy:{label:"쉬움",desc:"초급 · 무작위 수 위주로 두며 입문자 연습에 적합합니다."},
+ medium:{label:"보통",desc:"중급 · 기물 가치와 중앙 장악을 계산해 2수 앞을 봅니다."},
+ hard:{label:"어려움",desc:"고급 · 알파-베타 가지치기로 3~4수 앞의 최선수를 찾습니다."}
+};
+
+function updateStatus(){
+ const diffTag=isAiMode()?` · AI ${DIFFICULTY_INFO[aiDifficulty].label}`:"";
+ let text=(turn==="w"?"백의 차례":"흑의 차례"+diffTag);
+ if(aiThinking)text+=" (생각 중...)";
+ if(inCheck(turn))text+=" · 체크";
+ const all=[];
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++)
+  if(color(board[r][c])===turn)all.push(...legalMoves(r,c));
+ if(all.length===0){
+  finished=true;
+  text=inCheck(turn)?"체크메이트! "+(turn==="w"?"흑":"백")+" 승리":"스테일메이트 · 무승부";
+ }
+ document.getElementById("status").textContent=text;
+}
+
+function updateHistory(){
+ const el=document.getElementById("moves");
+ if(!records.length){el.textContent="아직 진행된 수가 없습니다.";return}
+ el.innerHTML="";
+ records.forEach((m,i)=>{
+  const row=document.createElement("div");
+  row.className="move-row";
+  const n=document.createElement("span");
+  n.className="move-number";n.textContent=(i+1)+".";
+  const w=document.createElement("span");w.textContent=m.white||"";
+  const b=document.createElement("span");b.textContent=m.black||"";
+  row.append(n,w,b);el.appendChild(row);
+ });
+ el.scrollTop=el.scrollHeight;
+}
+
+function undo(){
+ if(history.length<=1)return;
+ clearTimeout(aiTimer);
+ aiThinking=false;
+ if(isAiMode()&&turn==="w"&&history.length>=3){
+  history.pop();
+  history.pop();
+ }else{
+  history.pop();
+ }
+ const s=JSON.parse(history[history.length-1]);
+ board=s.board;turn=s.turn;rights=s.rights;
+ enPassant=s.enPassant;records=s.records;finished=s.finished;
+ selected=null;render();
+}
+
+function restart(){
+ clearTimeout(aiTimer);
+ aiThinking=false;
+ board=initial.map(r=>r.split(""));
+ turn="w";selected=null;history=[];records=[];
+ rights={K:true,Q:true,k:true,q:true};
+ enPassant=null;finished=false;save();render();
+}
+
+const PIECE_VALUES={p:100,n:320,b:330,r:500,q:900,k:20000};
+const PST={
+ p:[
+  [0,0,0,0,0,0,0,0],
+  [50,50,50,50,50,50,50,50],
+  [10,10,20,30,30,20,10,10],
+  [5,5,10,25,25,10,5,5],
+  [0,0,0,22,22,0,0,0],
+  [5,-5,-10,0,0,-10,-5,5],
+  [5,10,10,-20,-20,10,10,5],
+  [0,0,0,0,0,0,0,0]
+ ],
+ n:[
+  [-50,-40,-30,-30,-30,-30,-40,-50],
+  [-40,-20,0,0,0,0,-20,-40],
+  [-30,0,10,15,15,10,0,-30],
+  [-30,5,15,20,20,15,5,-30],
+  [-30,0,15,20,20,15,0,-30],
+  [-30,5,10,15,15,10,5,-30],
+  [-40,-20,0,5,5,0,-20,-40],
+  [-50,-40,-30,-30,-30,-30,-40,-50]
+ ],
+ b:[
+  [-20,-10,-10,-10,-10,-10,-10,-20],
+  [-10,0,0,0,0,0,0,-10],
+  [-10,0,5,10,10,5,0,-10],
+  [-10,5,5,10,10,5,5,-10],
+  [-10,0,10,10,10,10,0,-10],
+  [-10,10,10,10,10,10,10,-10],
+  [-10,5,0,0,0,0,5,-10],
+  [-20,-10,-10,-10,-10,-10,-10,-20]
+ ],
+ r:[
+  [0,0,0,0,0,0,0,0],
+  [5,10,10,10,10,10,10,5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [0,0,0,5,5,0,0,0]
+ ],
+ q:[
+  [-20,-10,-10,-5,-5,-10,-10,-20],
+  [-10,0,0,0,0,0,0,-10],
+  [-10,0,5,5,5,5,0,-10],
+  [-5,0,5,5,5,5,0,-5],
+  [0,0,5,5,5,5,0,-5],
+  [-10,5,5,5,5,5,0,-10],
+  [-10,0,5,0,0,0,0,-10],
+  [-20,-10,-10,-5,-5,-10,-10,-20]
+ ],
+ k:[
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-20,-30,-30,-40,-40,-30,-30,-20],
+  [-10,-20,-20,-20,-20,-20,-20,-10],
+  [20,20,0,0,0,0,20,20],
+  [20,30,10,0,0,10,30,20]
+ ]
+};
+
+function getAllLegalMoves(side){
+ const all=[];
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++)
+  if(color(board[r][c])===side)
+   for(const m of legalMoves(r,c))all.push({from:{r,c},to:m});
+ return all;
+}
+
+function evaluateBoard(){
+ let score=0;
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const p=board[r][c];
+  if(p===".")continue;
+  const side=color(p),t=p.toLowerCase();
+  const row=side==="w"?r:7-r;
+  const val=PIECE_VALUES[t]+(PST[t]?PST[t][row][c]:0);
+  score+=side==="b"?val:-val;
+ }
+ return score;
+}
+
+function orderMoves(moves){
+ return moves.sort((a,b)=>movePriority(b)-movePriority(a));
+}
+
+function movePriority(m){
+ let score=0;
+ const victim=board[m.to.r][m.to.c];
+ const attacker=board[m.from.r][m.from.c];
+ if(victim!=="."){
+  score+=10*PIECE_VALUES[victim.toLowerCase()]-PIECE_VALUES[attacker.toLowerCase()];
+ }else if(m.to.ep){
+  score+=900;
+ }
+ if(attacker.toLowerCase()==="p"&&(m.to.r===0||m.to.r===7))score+=800;
+ if(m.to.castle)score+=60;
+ return score;
+}
+
+function alphabeta(depth,alpha,beta,maximizing,ply){
+ const side=maximizing?"b":"w";
+ if(depth===0){
+  if(!inCheck(side))return evaluateBoard();
+  const escapeMoves=getAllLegalMoves(side);
+  if(escapeMoves.length===0)return maximizing?-100000+ply:100000-ply;
+  return evaluateBoard();
+ }
+ const moves=orderMoves(getAllLegalMoves(side));
+ if(moves.length===0){
+  if(inCheck(side))return maximizing?-100000+ply:100000-ply;
+  return 0;
+ }
+ if(maximizing){
+  let best=-Infinity;
+  for(const m of moves){
+   const saved=captureSimState();
+   applySimMove(m.from,m.to);
+   const val=alphabeta(depth-1,alpha,beta,false,ply+1);
+   restoreSimState(saved);
+   if(val>best)best=val;
+   if(val>alpha)alpha=val;
+   if(beta<=alpha)break;
+  }
+  return best;
+ }else{
+  let best=Infinity;
+  for(const m of moves){
+   const saved=captureSimState();
+   applySimMove(m.from,m.to);
+   const val=alphabeta(depth-1,alpha,beta,true,ply+1);
+   restoreSimState(saved);
+   if(val<best)best=val;
+   if(val<beta)beta=val;
+   if(beta<=alpha)break;
+  }
+  return best;
+ }
+}
+
+function countNonKingPieces(){
+ let n=0;
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const p=board[r][c];
+  if(p!=="."&&p.toLowerCase()!=="k")n++;
+ }
+ return n;
+}
+
+function chooseEasyMove(all){
+ const tactical=all.filter(m=>board[m.to.r][m.to.c]!=="."||m.to.ep);
+ if(tactical.length&&Math.random()<0.35){
+  return tactical[Math.floor(Math.random()*tactical.length)];
+ }
+ return all[Math.floor(Math.random()*all.length)];
+}
+
+function chooseSearchMove(all,depth,noise){
+ const ordered=orderMoves(all.slice());
+ let bestScore=-Infinity;
+ let candidates=[];
+ for(const m of ordered){
+  const saved=captureSimState();
+  applySimMove(m.from,m.to);
+  const val=alphabeta(depth-1,-Infinity,Infinity,false,1)+(noise?(Math.random()-0.5)*noise:0);
+  restoreSimState(saved);
+  if(val>bestScore+1e-6){
+   bestScore=val;
+   candidates=[m];
+  }else if(Math.abs(val-bestScore)<=1e-6){
+   candidates.push(m);
+  }
+ }
+ return candidates[Math.floor(Math.random()*candidates.length)];
+}
+
+function selectAiMove(all){
+ if(aiDifficulty==="easy")return chooseEasyMove(all);
+ if(aiDifficulty==="medium")return chooseSearchMove(all,2,18);
+ const depth=countNonKingPieces()<=8?4:3;
+ return chooseSearchMove(all,depth,0);
+}
+
+function maybeTriggerAi(){
+ if(!isAiMode()||finished||turn!=="b")return;
+ aiThinking=true;
+ updateStatus();
+ aiTimer=setTimeout(()=>{
+  aiThinking=false;
+  computerMove();
+ },220);
+}
+
+function computerMove(){
+ if(finished||turn!=="b"||!isAiMode())return;
+ const all=getAllLegalMoves("b");
+ if(!all.length)return;
+ const choice=selectAiMove(all);
+ save();
+ applyMove(choice.from,choice.to);
+ render();
+}
+
+function updateDifficultyUI(){
+ const box=document.getElementById("difficultyBox");
+ const desc=document.getElementById("difficultyDesc");
+ const ai=isAiMode();
+ box.classList.toggle("disabled",!ai);
+ document.querySelectorAll(".diff-btn").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.level===aiDifficulty);
+ });
+ desc.textContent=ai
+  ?DIFFICULTY_INFO[aiDifficulty].desc
+  :"2인 플레이 모드입니다. 컴퓨터 대전을 선택하면 난이도를 고를 수 있습니다.";
+}
+
+document.getElementById("mode").addEventListener("change",()=>{
+ updateDifficultyUI();
+ restart();
+});
+
+document.getElementById("difficultyButtons").addEventListener("click",e=>{
+ const btn=e.target.closest(".diff-btn");
+ if(!btn||!isAiMode())return;
+ aiDifficulty=btn.dataset.level;
+ updateDifficultyUI();
+ if(!aiThinking)updateStatus();
+});
+
+updateDifficultyUI();
+restart();
+</script>
+</body>
+</html>
